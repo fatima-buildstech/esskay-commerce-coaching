@@ -21,17 +21,20 @@ import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.ast
     <Header currentPage="Home" />
 
     {/* Hero Section */}
-    <section id="hero" class="bg-gradient-to-br from-primary via-secondary to-primary text-primary-foreground py-20">
+    <section
+  id="hero"
+  class="bg-gradient-to-br from-primary via-secondary to-primary text-primary-foreground py-12 md:py-20"
+>
       <div class="container mx-auto px-4">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
-            <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+            <h1 class="text-3xl sm:text-4xl md:text-6xl font-bold mb-5 leading-tight text-center md:text-left">
               Premier Commerce Coaching for 11th & 12th Students
             </h1>
-            <p class="text-lg mb-8 text-primary-foreground/90">
+            <p class="text-base sm:text-lg mb-8 text-primary-foreground/90 text-center md:text-left">
               Structured curriculum, expert faculty, and proven results. Prepare for academic excellence and beyond.
             </p>
-            <div class="flex flex-col sm:flex-row gap-4">
+           <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <a href="/admissions" class="px-8 py-4 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg transition text-center">
                 Apply Now
               </a>
@@ -40,8 +43,8 @@ import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.ast
               </a>
             </div>
           </div>
-          <div class="hidden md:flex items-center justify-center">
-            <div class="w-full h-96 bg-accent/20 rounded-2xl flex items-center justify-center">
+          <div class="flex items-center justify-center order-first md:order-last">
+            <div class="w-full h-52 sm:h-72 md:h-96
               <svg class="w-48 h-48 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C6.228 6.253 2 10.541 2 15.75c0 5.209 4.228 9.497 10 9.497s10-4.288 10-9.497c0-5.209-4.228-9.497-10-9.497z"></path>
               </svg>
