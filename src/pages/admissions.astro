@@ -218,9 +218,8 @@ import Footer from '../components/Footer.astro';
     <Footer />
    
 
-    <script type="module">
-import { db } from "../lib/firebase.js";
-import { collection, addDoc } from "firebase/firestore";
+   <script>
+
       let currentStep = 0;
       const totalSteps = 5;
      const form = document.getElementById('admission-form');
@@ -322,26 +321,7 @@ if (key === "selected_subjects") {
 
       // Initial UI update
       updateUI();
-      form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const data = Object.fromEntries(new FormData(form).entries());
-
-  try {
-    await addDoc(collection(db, "admissions"), data);
-
-    alert("Application Submitted Successfully!");
-
-    form.reset();
-
-    currentStep = 0;
-    updateUI();
-
-  } catch (err) {
-    console.error(err);
-    alert("Submission Failed.");
-  }
-});
+      
     </script>
 
   </body>
