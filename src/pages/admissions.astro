@@ -271,7 +271,17 @@ import Footer from '../components/Footer.astro';
 
         for (let [key, value] of formData) {
           if (value) {
-            const label = form.querySelector(`[name="${key}"]`)?.closest('div')?.querySelector('label')?.textContent || key;
+          let label = key;
+
+if (key === "selected_subjects") {
+  label = "Selected Subjects";
+} else {
+  label =
+    form.querySelector(`[name="${key}"]`)
+      ?.closest("div")
+      ?.querySelector("label")
+      ?.textContent || key;
+}
             html += `<p><span class="font-semibold">${label}:</span> ${value}</p>`;
           }
         }
