@@ -1,0 +1,149 @@
+---
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RequiredB12HeadScripts from '../../components/RequiredB12HeadScripts.astro'
+import RequiredB12FooterScripts from '../../components/RequiredB12FooterScripts.astro'
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Notice Board - Esskay Commerce Coaching</title>
+    <RequiredB12HeadScripts />
+  </head>
+
+  <body class="bg-background text-foreground">
+    <Header />
+
+    <section class="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-8">
+      <div class="container mx-auto px-4">
+        <h1 class="text-4xl font-bold">Digital Notice Board</h1>
+      </div>
+    </section>
+
+    <section class="py-12 bg-background">
+      <div class="container mx-auto px-4 max-w-4xl">
+        {/* Filters */}
+        <div class="bg-white rounded-xl p-6 shadow-sm mb-8">
+          <div class="grid md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-2">Category</label>
+              <select class="w-full px-4 py-2 border border-border rounded-lg">
+                <option>All</option>
+                <option>Announcements</option>
+                <option>Holidays</option>
+                <option>Exams</option>
+                <option>Events</option>
+                <option>Fees</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">Target</label>
+              <select class="w-full px-4 py-2 border border-border rounded-lg">
+                <option>All Students</option>
+                <option>11th Students</option>
+                <option>12th Students</option>
+                <option>Parents</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button class="w-full px-4 py-2 bg-accent text-accent-foreground font-semibold rounded-lg hover:shadow-lg transition">
+                Filter
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Notices */}
+        <div class="space-y-6">
+          {[
+            {
+              category: 'Important',
+              title: 'Mid-Term Examination Schedule Released',
+              date: 'August 1, 2026',
+              content: 'Dear Students and Parents, The mid-term examination schedule for August 2026 has been released. Exams will be conducted from August 15-22. Please refer to your class schedules posted in the study materials section.',
+              priority: 'High',
+              target: 'All Students'
+            },
+            {
+              category: 'Holiday',
+              title: 'Independence Day Holiday - August 15',
+              date: 'July 31, 2026',
+              content: 'The institute will remain closed on August 15, 2026 in celebration of Independence Day. Classes will resume on August 16, 2026.',
+              priority: 'Normal',
+              target: 'All'
+            },
+            {
+              category: 'Event',
+              title: 'Parent-Teacher Meeting Scheduled',
+              date: 'July 28, 2026',
+              content: 'A parent-teacher meeting has been scheduled for August 20, 2026 from 4:00 PM to 6:00 PM. Parents are requested to attend to discuss their ward\'s academic progress.',
+              priority: 'Normal',
+              target: 'Parents'
+            },
+            {
+              category: 'Fees',
+              title: 'August Fee Payment Reminder',
+              date: 'July 25, 2026',
+              content: 'Reminder: August fees are due by August 10, 2026. Kindly make the payment at the earliest to avoid any inconvenience. Late payment charges will apply after the due date.',
+              priority: 'Normal',
+              target: 'All Students'
+            },
+            {
+              category: 'Announcement',
+              title: 'Next Batch Enrollment Open',
+              date: 'July 20, 2026',
+              content: 'The enrollment for the next batch starting September 2026 is now open. Students planning to join 11th or 12th Commerce stream can submit their applications through our online portal.',
+              priority: 'Normal',
+              target: 'All'
+            },
+          ].map(notice => (
+            <div class={`border-l-4 rounded-lg p-6 hover:shadow-md transition ${
+              notice.priority === 'High' ? 'border-red-500 bg-red-50' : 'border-accent bg-white'
+            }`}>
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class={`text-xs font-bold uppercase px-3 py-1 rounded ${
+                      notice.category === 'Important' ? 'bg-red-200 text-red-800' :
+                      notice.category === 'Holiday' ? 'bg-blue-200 text-blue-800' :
+                      notice.category === 'Event' ? 'bg-green-200 text-green-800' :
+                      notice.category === 'Fees' ? 'bg-yellow-200 text-yellow-800' :
+                      'bg-accent/20 text-accent'
+                    }`}>
+                      {notice.category}
+                    </span>
+                    <span class="text-xs text-foreground/60">{notice.date}</span>
+                  </div>
+                  <h3 class="text-xl font-bold text-foreground">{notice.title}</h3>
+                </div>
+                {notice.priority === 'High' && (
+                  <span class="bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded">URGENT</span>
+                )}
+              </div>
+              <p class="text-foreground/70 mb-4">{notice.content}</p>
+              <div class="flex items-center justify-between text-xs text-foreground/60">
+                <span>For: {notice.target}</span>
+                <a href="#" class="text-accent font-semibold hover:underline">Read More →</a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Pagination */}
+        <div class="flex justify-center items-center gap-2 mt-12">
+          <button class="px-3 py-2 border border-border rounded-lg hover:bg-accent/10 transition">← Previous</button>
+          <span class="text-foreground/70">Page 1 of 3</span>
+          <button class="px-3 py-2 border border-border rounded-lg hover:bg-accent/10 transition">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+    <RequiredB12FooterScripts />
+  </body>
+</html>

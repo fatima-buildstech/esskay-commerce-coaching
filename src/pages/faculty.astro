@@ -1,0 +1,135 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import RequiredB12HeadScripts from '../components/RequiredB12HeadScripts.astro'
+import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.astro'
+
+const faculty = [
+  { name: 'Mr. Haneef shaikh', subject: 'Book Keeping & Accountancy', qualification: 'M.Com, B.Ed, PhD', experience: '15+ years', specialty: 'Advanced Accounting, Auditing' },
+  { name: 'Ms. Anjali Verma', subject: 'Economics', qualification: 'M.A Economics, B.Ed', experience: '12+ years', specialty: 'Microeconomics, Policy Analysis' },
+  { name: 'Mr. Arun Singh', subject: 'OCM & IT', qualification: 'MBA, B.Tech, B.Ed', experience: '10+ years', specialty: 'Business Management, Digital Systems' },
+  { name: 'Ms. Priya Gupta', subject: 'English', qualification: 'M.A English, B.Ed', experience: '8+ years', specialty: 'Communication, Literature' },
+  { name: 'Mr. Sanjay Patel', subject: 'Secretarial Practice', qualification: 'B.Com, B.Ed, Company Secretary', experience: '9+ years', specialty: 'Corporate Governance, Documentation' },
+  { name: 'Ms. Divya Sharma', subject: 'Mathematics', qualification: 'M.Sc Mathematics, B.Ed', experience: '11+ years', specialty: 'Applied Mathematics, Statistics' },
+  { name: 'Mr. Vikram Desai', subject: 'Hindi / Urdu', qualification: 'M.A Hindi, B.Ed', experience: '7+ years', specialty: 'Language Proficiency, Literature' },
+  { name: 'Ms. Neha Iyer', subject: 'Commerce (Overall)', qualification: 'M.Com, B.Ed', experience: '6+ years', specialty: 'Career Guidance, Academic Planning' },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Faculty - Esskay Commerce Coaching</title>
+    <meta name="description" content="Meet our expert faculty members with years of experience in Commerce education." />
+    <RequiredB12HeadScripts />
+  </head>
+
+  <body class="bg-background text-foreground">
+    <Header currentPage="Faculty" />
+
+    {/* Hero Section */}
+    <section class="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-12">
+      <div class="container mx-auto px-4">
+        <h1 class="text-5xl font-bold mb-4">Expert Faculty</h1>
+        <p class="text-lg text-primary-foreground/90">Experienced educators committed to your success</p>
+      </div>
+    </section>
+
+    {/* Faculty Grid */}
+    <section class="py-16 bg-background">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {faculty.map(member => (
+            <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition">
+              <div class="h-48 bg-gradient-to-br from-accent/30 to-secondary/30 flex items-center justify-center">
+                <svg class="w-24 h-24 text-accent/50" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+                </svg>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-foreground mb-1">{member.name}</h3>
+                <p class="text-accent font-semibold text-sm mb-3">{member.subject}</p>
+                <div class="space-y-2 mb-4">
+                  <p class="text-xs text-foreground/70"><span class="font-semibold">Qualification:</span> {member.qualification}</p>
+                  <p class="text-xs text-foreground/70"><span class="font-semibold">Experience:</span> {member.experience}</p>
+                  <p class="text-xs text-foreground/70"><span class="font-semibold">Specialty:</span> {member.specialty}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Why Our Faculty Section */}
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4 max-w-3xl">
+        <h2 class="text-4xl font-bold mb-8 text-center">Why Our Faculty Stands Out</h2>
+        <div class="space-y-6">
+          <div class="flex gap-4">
+            <div class="flex-shrink-0">
+              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
+                <span class="text-accent font-bold">✓</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">Highly Qualified</h3>
+              <p class="text-foreground/70">All faculty members hold advanced degrees in their respective subjects with B.Ed or specialized certifications.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="flex-shrink-0">
+              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
+                <span class="text-accent font-bold">✓</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">Extensive Experience</h3>
+              <p class="text-foreground/70">Our faculty brings 6-15+ years of teaching experience in board examinations and competitive exam preparation.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="flex-shrink-0">
+              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
+                <span class="text-accent font-bold">✓</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">Student-Centric Approach</h3>
+              <p class="text-foreground/70">Our teachers focus on individual learning styles and provide personalized guidance for every student.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="flex-shrink-0">
+              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
+                <span class="text-accent font-bold">✓</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">Regular Training</h3>
+              <p class="text-foreground/70">Faculty members participate in continuous professional development to stay updated with curriculum changes and teaching methodologies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* CTA Section */}
+    <section class="py-12 bg-gradient-to-r from-primary to-secondary text-primary-foreground">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">Learn from the Best</h2>
+        <p class="text-lg mb-8 text-primary-foreground/90">Join Esskay Commerce Coaching and be guided by expert faculty</p>
+        <a href="/admissions" class="inline-block px-8 py-4 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg transition">
+          Apply Now
+        </a>
+      </div>
+    </section>
+
+    <Footer />
+    <RequiredB12FooterScripts />
+  </body>
+</html>

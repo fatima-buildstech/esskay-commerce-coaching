@@ -1,0 +1,58 @@
+---
+interface Props {
+  currentPage?: string;
+}
+
+const { currentPage } = Astro.props;
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/#about' },
+  { label: 'Courses', href: '/courses' },
+  { label: 'Admissions', href: '/admissions' },
+  { label: 'Faculty', href: '/faculty' },
+  { label: 'Student Portal', href: '/login' },
+  { label: 'Contact', href: '/contact' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-primary text-primary-foreground shadow-md">
+  <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+    {/* Logo */}
+    <a href="/" class="flex items-center gap-2 font-bold text-2xl hover:opacity-90 transition">
+      <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center text-primary font-bold">E</div>
+      <span>Esskay Commerce</span>
+    </a>
+
+    {/* Desktop Menu */}
+    <ul class="hidden lg:flex items-center gap-6">
+      {navItems.map(item => (
+        <li>
+          <a
+            href={item.href}
+            class={`text-sm font-medium hover:text-accent transition ${
+              currentPage === item.label ? 'text-accent' : ''
+            }`}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {/* Apply Now Button */}
+    <a
+      href="/admissions"
+      class="px-6 py-2 bg-accent text-accent-foreground font-semibold rounded-lg hover:bg-opacity-90 transition whitespace-nowrap"
+    >
+      Apply Now
+    </a>
+
+    {/* Mobile Menu Button - TODO: implement mobile menu */}
+    <button class="lg:hidden p-2 hover:bg-secondary rounded transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </nav>
+</header>

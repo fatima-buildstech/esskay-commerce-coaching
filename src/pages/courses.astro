@@ -1,0 +1,150 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import RequiredB12HeadScripts from '../components/RequiredB12HeadScripts.astro'
+import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.astro'
+
+const courses = [
+  {
+    icon: '📊',
+    name: 'Book Keeping & Accountancy',
+    description: 'Master the fundamentals of financial accounting, ledger accounts, trial balance, and final accounts preparation.',
+    topics: ['Double Entry System', 'Ledger Posting', 'Trial Balance', 'Final Accounts', 'Depreciation', 'Partnership Accounts'],
+  },
+  {
+    icon: '📈',
+    name: 'Economics',
+    description: 'Explore micro and macro economic concepts, supply-demand, market structures, and national income.',
+    topics: ['Microeconomics', 'Macroeconomics', 'Market Structures', 'Money & Banking', 'International Trade', 'National Income'],
+  },
+  {
+    icon: '🏢',
+    name: 'Organization of Commerce & Management',
+    description: 'Understand business organization, management principles, corporate governance, and business ethics.',
+    topics: ['Business Organization', 'Management Functions', 'Staffing', 'Organizational Structure', 'Leadership', 'Business Ethics'],
+  },
+  {
+    icon: '📋',
+    name: 'Secretarial Practice',
+    description: 'Learn office management, correspondence, record-keeping, and administrative procedures.',
+    topics: ['Business Correspondence', 'Office Machines', 'Filing Systems', 'Meeting Procedures', 'Statute Preparation', 'Record Management'],
+  },
+  {
+    icon: '💻',
+    name: 'Information Technology',
+    description: 'Gain proficiency in computers, internet, database, and IT applications in business.',
+    topics: ['Computer Basics', 'Networking', 'Internet & Security', 'Database Fundamentals', 'Business Software', 'E-Commerce'],
+  },
+  {
+    icon: '🔢',
+    name: 'Mathematics',
+    description: 'Advance mathematical skills in algebra, calculus, statistics, and financial mathematics.',
+    topics: ['Algebra', 'Calculus', 'Matrix & Determinants', 'Statistics', 'Probability', 'Mathematical Finance'],
+  },
+  {
+    icon: '📚',
+    name: 'English',
+    description: 'Develop proficiency in written and spoken English, grammar, literature, and communication.',
+    topics: ['Grammar & Composition', 'Business Communication', 'Correspondence', 'Reading Comprehension', 'Literature', 'Presentation Skills'],
+  },
+  {
+    icon: '🌐',
+    name: 'Hindi / Urdu (Optional)',
+    description: 'Enhance language proficiency in Hindi or Urdu with focus on communication and literature.',
+    topics: ['Grammar', 'Composition', 'Reading', 'Writing', 'Conversation', 'Literature & Culture'],
+  },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Courses - Esskay Commerce Coaching</title>
+    <meta name="description" content="Comprehensive courses in all Commerce stream subjects for 11th and 12th grade students." />
+    <RequiredB12HeadScripts />
+  </head>
+
+  <body class="bg-background text-foreground">
+    <Header currentPage="Courses" />
+
+    {/* Hero Section */}
+    <section class="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-12">
+      <div class="container mx-auto px-4">
+        <h1 class="text-5xl font-bold mb-4">Our Courses</h1>
+        <p class="text-lg text-primary-foreground/90">Comprehensive coaching in all Commerce stream subjects for 11th and 12th grade</p>
+      </div>
+    </section>
+
+    {/* Courses Grid */}
+    <section class="py-16 bg-background">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {courses.map(course => (
+            <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition border border-border">
+              <div class="text-5xl mb-4">{course.icon}</div>
+              <h3 class="text-xl font-bold mb-3">{course.name}</h3>
+              <p class="text-foreground/70 mb-4 text-sm">{course.description}</p>
+              <div class="mb-6">
+                <p class="text-sm font-semibold text-foreground mb-2">Key Topics:</p>
+                <div class="flex flex-wrap gap-2">
+                  {course.topics.slice(0, 3).map(topic => (
+                    <span class="bg-accent/10 text-accent text-xs px-2 py-1 rounded">{topic}</span>
+                  ))}
+                  {course.topics.length > 3 && (
+                    <span class="bg-accent/10 text-accent text-xs px-2 py-1 rounded">+{course.topics.length - 3}</span>
+                  )}
+                </div>
+              </div>
+              <a href="/admissions" class="block text-center px-4 py-2 bg-accent/10 text-accent font-semibold rounded-lg hover:bg-accent/20 transition">
+                Enroll Now
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Course Details Section */}
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4 max-w-3xl">
+        <h2 class="text-4xl font-bold mb-8 text-center">Course Structure</h2>
+        <div class="space-y-6">
+          <div class="bg-background rounded-lg p-6 border border-border">
+            <h3 class="text-xl font-bold mb-3">Class Duration</h3>
+            <p class="text-foreground/70">Coaching spans from class 11th through 12th, ensuring comprehensive preparation for board examinations and beyond.</p>
+          </div>
+          <div class="bg-background rounded-lg p-6 border border-border">
+            <h3 class="text-xl font-bold mb-3">Teaching Methodology</h3>
+            <p class="text-foreground/70">Our approach combines conceptual understanding, problem-solving techniques, and board exam strategies. Regular assignments, mock tests, and interactive doubt-clearing sessions are integral parts of our program.</p>
+          </div>
+          <div class="bg-background rounded-lg p-6 border border-border">
+            <h3 class="text-xl font-bold mb-3">Study Materials</h3>
+            <p class="text-foreground/70">Students receive comprehensive study materials including class notes, reference books, solved examples, practice problems, and previous years' question papers.</p>
+          </div>
+          <div class="bg-background rounded-lg p-6 border border-border">
+            <h3 class="text-xl font-bold mb-3">Assessment & Progress Tracking</h3>
+            <p class="text-foreground/70">Regular unit tests, monthly assessments, and mock board exams help track student progress and identify areas for improvement. Individual performance reports are shared with parents regularly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* CTA Section */}
+    <section class="py-12 bg-gradient-to-r from-primary to-secondary text-primary-foreground">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">Ready to Excel in Commerce?</h2>
+        <p class="text-lg mb-8 text-primary-foreground/90">Start your journey with Esskay Commerce Coaching today</p>
+        <a href="/admissions" class="inline-block px-8 py-4 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg transition">
+          Apply Now
+        </a>
+      </div>
+    </section>
+
+    <Footer />
+    <RequiredB12FooterScripts />
+  </body>
+</html>

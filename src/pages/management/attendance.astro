@@ -1,0 +1,135 @@
+---
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RequiredB12HeadScripts from '../../components/RequiredB12HeadScripts.astro'
+import RequiredB12FooterScripts from '../../components/RequiredB12FooterScripts.astro'
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Attendance Management - Esskay Commerce Coaching</title>
+    <RequiredB12HeadScripts />
+  </head>
+
+  <body class="bg-background text-foreground">
+    <Header />
+
+    <section class="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-8">
+      <div class="container mx-auto px-4">
+        <h1 class="text-4xl font-bold">Attendance Management</h1>
+      </div>
+    </section>
+
+    <section class="py-12 bg-background">
+      <div class="container mx-auto px-4">
+        {/* Filters */}
+        <div class="bg-white rounded-xl p-6 shadow-sm mb-8">
+          <div class="grid md:grid-cols-4 gap-4 mb-4">
+            <div>
+              <label class="block text-sm font-semibold mb-2">Class</label>
+              <select class="w-full px-4 py-2 border border-border rounded-lg">
+                <option>All Classes</option>
+                <option>11th A</option>
+                <option>11th B</option>
+                <option>12th A</option>
+                <option>12th B</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">Month</label>
+              <select class="w-full px-4 py-2 border border-border rounded-lg">
+                <option>August 2026</option>
+                <option>July 2026</option>
+                <option>June 2026</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">Status</label>
+              <select class="w-full px-4 py-2 border border-border rounded-lg">
+                <option>All</option>
+                <option>Present</option>
+                <option>Absent</option>
+                <option>Late</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button class="w-full px-4 py-2 bg-accent text-accent-foreground font-semibold rounded-lg hover:shadow-lg transition">
+                Filter
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Statistics */}
+        <div class="grid md:grid-cols-4 gap-4 mb-8">
+          <div class="bg-white rounded-xl p-6 shadow-sm text-center">
+            <p class="text-foreground/70 text-sm mb-2">Total Working Days</p>
+            <p class="text-3xl font-bold text-foreground">22</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm text-center border-l-4 border-green-500">
+            <p class="text-green-700 text-sm mb-2">Average Present</p>
+            <p class="text-3xl font-bold text-green-600">92%</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm text-center border-l-4 border-red-500">
+            <p class="text-red-700 text-sm mb-2">Average Absent</p>
+            <p class="text-3xl font-bold text-red-600">5%</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm text-center border-l-4 border-yellow-500">
+            <p class="text-yellow-700 text-sm mb-2">Average Late</p>
+            <p class="text-3xl font-bold text-yellow-600">3%</p>
+          </div>
+        </div>
+
+        {/* Attendance Table */}
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h2 class="text-2xl font-bold mb-6">Monthly Attendance Report</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b-2 border-accent">
+                  <th class="text-left py-3 px-2 font-semibold">Student Name</th>
+                  <th class="text-center py-3 px-2 font-semibold">Present</th>
+                  <th class="text-center py-3 px-2 font-semibold">Absent</th>
+                  <th class="text-center py-3 px-2 font-semibold">Late</th>
+                  <th class="text-center py-3 px-2 font-semibold">Percentage</th>
+                  <th class="text-center py-3 px-2 font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { name: 'Priya Sharma', present: 21, absent: 0, late: 1, percent: 95 },
+                  { name: 'Rajesh Kumar', present: 20, absent: 1, late: 1, percent: 91 },
+                  { name: 'Anjali Desai', present: 22, absent: 0, late: 0, percent: 100 },
+                  { name: 'Vikram Patel', present: 19, absent: 2, late: 1, percent: 86 },
+                  { name: 'Divya Singh', present: 21, absent: 0, late: 1, percent: 95 },
+                  { name: 'Arun Mishra', present: 20, absent: 1, late: 1, percent: 91 },
+                ].map(row => (
+                  <tr class="border-b border-border hover:bg-accent/5 transition">
+                    <td class="py-3 px-2 font-semibold text-foreground">{row.name}</td>
+                    <td class="text-center py-3 px-2 text-green-600 font-semibold">{row.present}</td>
+                    <td class="text-center py-3 px-2 text-red-600 font-semibold">{row.absent}</td>
+                    <td class="text-center py-3 px-2 text-yellow-600 font-semibold">{row.late}</td>
+                    <td class="text-center py-3 px-2 font-bold text-foreground">{row.percent}%</td>
+                    <td class="text-center py-3 px-2">
+                      <span class={`px-3 py-1 rounded text-xs font-semibold ${row.percent >= 90 ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
+                        {row.percent >= 90 ? 'Good' : 'Warning'}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+    <RequiredB12FooterScripts />
+  </body>
+</html>

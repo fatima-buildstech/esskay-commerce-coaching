@@ -1,0 +1,180 @@
+---
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RequiredB12HeadScripts from '../../components/RequiredB12HeadScripts.astro'
+import RequiredB12FooterScripts from '../../components/RequiredB12FooterScripts.astro'
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Fees Management - Esskay Commerce Coaching</title>
+    <RequiredB12HeadScripts />
+  </head>
+
+  <body class="bg-background text-foreground">
+    <Header />
+
+    <section class="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-8">
+      <div class="container mx-auto px-4">
+        <h1 class="text-4xl font-bold">Fees Management</h1>
+      </div>
+    </section>
+
+    <section class="py-12 bg-background">
+      <div class="container mx-auto px-4">
+        {/* Fee Summary Cards */}
+        <div class="grid md:grid-cols-4 gap-4 mb-8">
+          <div class="bg-white rounded-xl p-6 shadow-sm text-center">
+            <p class="text-foreground/70 text-sm mb-2">Total Expected</p>
+            <p class="text-3xl font-bold text-foreground">₹32,50,000</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm text-center border-l-4 border-green-500">
+            <p class="text-green-700 text-sm mb-2">Total Collected</p>
+            <p class="text-3xl font-bold text-green-600">₹29,75,000</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm text-center border-l-4 border-red-500">
+            <p class="text-red-700 text-sm mb-2">Total Pending</p>
+            <p class="text-3xl font-bold text-red-600">₹2,75,000</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm text-center border-l-4 border-accent">
+            <p class="text-accent text-sm mb-2">Collection Rate</p>
+            <p class="text-3xl font-bold text-accent">91.5%</p>
+          </div>
+        </div>
+
+        {/* Filters */}
+        <div class="bg-white rounded-xl p-6 shadow-sm mb-8">
+          <div class="grid md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-2">Class</label>
+              <select class="w-full px-4 py-2 border border-border rounded-lg">
+                <option>All Classes</option>
+                <option>11th A</option>
+                <option>11th B</option>
+                <option>12th A</option>
+                <option>12th B</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">Status</label>
+              <select class="w-full px-4 py-2 border border-border rounded-lg">
+                <option>All</option>
+                <option>Paid</option>
+                <option>Pending</option>
+                <option>Overdue</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button class="w-full px-4 py-2 bg-accent text-accent-foreground font-semibold rounded-lg hover:shadow-lg transition">
+                Filter
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Fee Records */}
+        <div class="grid lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2">
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+              <h2 class="text-2xl font-bold mb-6">Student Fee Status</h2>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                  <thead>
+                    <tr class="border-b-2 border-accent">
+                      <th class="text-left py-3 px-2 font-semibold">Student Name</th>
+                      <th class="text-center py-3 px-2 font-semibold">Total Fee</th>
+                      <th class="text-center py-3 px-2 font-semibold">Paid</th>
+                      <th class="text-center py-3 px-2 font-semibold">Pending</th>
+                      <th class="text-center py-3 px-2 font-semibold">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      { name: 'Priya Sharma', total: 45000, paid: 45000, pending: 0, status: 'Paid' },
+                      { name: 'Rajesh Kumar', total: 45000, paid: 30000, pending: 15000, status: 'Pending' },
+                      { name: 'Anjali Desai', total: 45000, paid: 45000, pending: 0, status: 'Paid' },
+                      { name: 'Vikram Patel', total: 45000, paid: 15000, pending: 30000, status: 'Overdue' },
+                      { name: 'Divya Singh', total: 45000, paid: 45000, pending: 0, status: 'Paid' },
+                      { name: 'Arun Mishra', total: 45000, paid: 30000, pending: 15000, status: 'Pending' },
+                    ].map(row => (
+                      <tr class="border-b border-border hover:bg-accent/5 transition">
+                        <td class="py-3 px-2 font-semibold text-foreground">{row.name}</td>
+                        <td class="text-center py-3 px-2 text-foreground/70">₹{row.total.toLocaleString()}</td>
+                        <td class="text-center py-3 px-2 text-green-600 font-semibold">₹{row.paid.toLocaleString()}</td>
+                        <td class="text-center py-3 px-2 text-red-600 font-semibold">₹{row.pending.toLocaleString()}</td>
+                        <td class="text-center py-3 px-2">
+                          <span class={`px-3 py-1 rounded text-xs font-semibold ${
+                            row.status === 'Paid' ? 'bg-green-100 text-green-800' :
+                            row.status === 'Pending' ? 'bg-yellow-100 text-yellow-800' :
+                            'bg-red-100 text-red-800'
+                          }`}>
+                            {row.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Sidebar */}
+          <div class="space-y-6">
+            {/* Monthly Breakdown */}
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+              <h2 class="text-xl font-bold mb-4">Payment Installments</h2>
+              <div class="space-y-3">
+                {[
+                  { month: 'August', amount: 15000, status: 'Pending' },
+                  { month: 'July', amount: 15000, status: 'Paid' },
+                  { month: 'June', amount: 15000, status: 'Paid' },
+                ].map(inst => (
+                  <div class="border border-border rounded-lg p-4 hover:bg-accent/5 transition">
+                    <div class="flex justify-between mb-2">
+                      <p class="font-semibold text-foreground">{inst.month}</p>
+                      <span class={`px-2 py-1 rounded text-xs font-semibold ${
+                        inst.status === 'Paid' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                      }`}>
+                        {inst.status}
+                      </span>
+                    </div>
+                    <p class="text-sm text-foreground/70">₹{inst.amount.toLocaleString()}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Recent Transactions */}
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+              <h2 class="text-xl font-bold mb-4">Recent Payments</h2>
+              <div class="space-y-3">
+                {[
+                  { student: 'Priya Sharma', amount: 15000, date: 'Aug 1' },
+                  { student: 'Anjali Desai', amount: 15000, date: 'Jul 31' },
+                  { student: 'Divya Singh', amount: 15000, date: 'Jul 30' },
+                ].map(tx => (
+                  <div class="flex justify-between items-center p-3 border border-border rounded-lg">
+                    <div>
+                      <p class="font-semibold text-foreground text-sm">{tx.student}</p>
+                      <p class="text-xs text-foreground/60">{tx.date}</p>
+                    </div>
+                    <p class="font-bold text-green-600">+₹{tx.amount.toLocaleString()}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+    <RequiredB12FooterScripts />
+  </body>
+</html>

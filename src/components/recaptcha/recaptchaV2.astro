@@ -1,0 +1,53 @@
+---
+2
+---
+3
+​
+4
+<script is:inline src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaReadyCallback&render=explicit" async="true"></script>
+5
+<script is:inline>
+6
+  // Setup reCAPTCHA v2 for all forms
+7
+  function onRecaptchaReadyCallback() {
+8
+    const allForms = document.getElementsByTagName('form')
+9
+    for (let i = 0; i < allForms.length; i++) {
+10
+      // Create reCAPTCHA container element
+11
+      const recaptchaDiv = document.createElement('div')
+12
+      recaptchaDiv.id = `grecaptcha-${i}`
+13
+      // Insert the element into the form
+14
+      const submitButton = allForms[i].querySelector('button[type="submit"]')
+15
+      if (submitButton) {
+16
+        submitButton.parentNode.insertBefore(recaptchaDiv, submitButton)
+17
+      } else {
+18
+        allForms[i].appendChild(recaptchaDiv)
+19
+      }
+20
+      // Render reCAPTCHA into the created element
+21
+      grecaptcha.render(`grecaptcha-${i}`, {
+22
+        sitekey: '6Ley3fAdAAAAAE8EheVrtAjuLpKWwJu_hTr-qaNM'
+23
+      })
+24
+    }
+25
+  }
+26
+</script>
+27
+​
