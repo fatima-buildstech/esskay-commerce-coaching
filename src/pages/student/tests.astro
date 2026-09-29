@@ -1,0 +1,1011 @@
+---
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SEOHead from '../../components/SEOHead.astro';
+
+const tests = [
+  {
+    subject: 'Accountancy',
+    topic: 'Journal Entries & Ledger',
+    date: '18 Aug 2026',
+    day: 'Tuesday',
+    time: '10:00 AM – 11:00 AM',
+    status: 'Upcoming'
+  },
+  {
+    subject: 'Economics',
+    topic: 'Demand & Supply',
+    date: '20 Aug 2026',
+    day: 'Thursday',
+    time: '2:00 PM – 3:00 PM',
+    status: 'Upcoming'
+  },
+  {
+    subject: 'Mathematics',
+    topic: 'Matrices & Determinants',
+    date: '22 Aug 2026',
+    day: 'Saturday',
+    time: '10:00 AM – 11:00 AM',
+    status: 'Upcoming'
+  },
+  {
+    subject: 'English',
+    topic: 'Writing Skills',
+    date: '25 Aug 2026',
+    day: 'Tuesday',
+    time: '11:30 AM – 12:30 PM',
+    status: 'Upcoming'
+  },
+  {
+    subject: 'OCM',
+    topic: 'Business Services',
+    date: '27 Aug 2026',
+    day: 'Thursday',
+    time: '10:00 AM – 11:00 AM',
+    status: 'Upcoming'
+  }
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta name="generator" content={Astro.generator} />
+
+    <title>Tests - Esskay Student Portal</title>
+
+    <meta
+      name="description"
+      content="View upcoming tests and subject-wise test schedules at Esskay Commerce Coaching."
+    />
+
+    <SEOHead />
+  </head>
+
+  <body class="bg-background text-foreground">
+
+    <Header currentPage="Student Portal" />
+
+    <!-- HERO -->
+    <section class="tests-hero">
+
+      <div class="page-container">
+
+        <div class="breadcrumb">
+          <a href="/student">Student Portal</a>
+          <span>›</span>
+          <span>Tests</span>
+        </div>
+
+        <div class="hero-content">
+
+          <div>
+            <p class="eyebrow-light">STUDENT PORTAL</p>
+
+            <h1>Upcoming Tests</h1>
+
+            <p>
+              Keep track of your upcoming subject tests and prepare ahead.
+            </p>
+          </div>
+
+          <div class="student-badge">
+            <span>Priya Sharma</span>
+            <small>12th Commerce</small>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MAIN -->
+    <main class="page-main">
+
+      <!-- PORTAL NAV -->
+      <nav class="portal-nav" aria-label="Student portal navigation">
+
+        <a href="/student">
+          <span>⌂</span>
+          Dashboard
+        </a>
+
+        <a href="/student/timetable">
+          <span>◫</span>
+          Timetable
+        </a>
+
+        <a href="/student/materials">
+          <span>▤</span>
+          Materials
+        </a>
+
+        <a href="/student/tests" class="active">
+          <span>✓</span>
+          Tests
+        </a>
+
+        <a href="/student/performance">
+          <span>↗</span>
+          Performance
+        </a>
+
+        <a href="/student/notices">
+          <span>!</span>
+          Notices
+        </a>
+
+        <a href="/student/profile">
+          <span>○</span>
+          Profile
+        </a>
+
+      </nav>
+
+
+      <!-- INTRO -->
+      <section class="tests-intro">
+
+        <div>
+          <p class="eyebrow">ASSESSMENTS</p>
+
+          <h2>Test Schedule</h2>
+
+          <p>
+            Upcoming subject tests scheduled by your faculty.
+          </p>
+        </div>
+
+        <div class="test-count">
+          <strong>{tests.length}</strong>
+          <span>Upcoming Tests</span>
+        </div>
+
+      </section>
+
+
+      <!-- DESKTOP TEST TABLE -->
+      <section class="desktop-tests">
+
+        <div class="test-table">
+
+          <div class="table-header">
+
+            <span>Subject</span>
+            <span>Topic</span>
+            <span>Date</span>
+            <span>Time</span>
+            <span>Status</span>
+
+          </div>
+
+
+          {tests.map((test) => (
+
+            <div class="table-row">
+
+              <div class="subject-cell">
+
+                <span class="subject-dot"></span>
+
+                <strong>
+                  {test.subject}
+                </strong>
+
+              </div>
+
+
+              <div class="topic-cell">
+                {test.topic}
+              </div>
+
+
+              <div class="date-cell">
+
+                <strong>
+                  {test.date}
+                </strong>
+
+                <small>
+                  {test.day}
+                </small>
+
+              </div>
+
+
+              <div class="time-cell">
+                {test.time}
+              </div>
+
+
+              <div>
+                <span class="status-badge">
+                  {test.status}
+                </span>
+              </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+
+
+      <!-- MOBILE TEST CARDS -->
+      <section class="mobile-tests">
+
+        {tests.map((test) => (
+
+          <article class="test-card">
+
+            <div class="test-card-top">
+
+              <div class="subject-heading">
+
+                <span class="subject-dot"></span>
+
+                <strong>
+                  {test.subject}
+                </strong>
+
+              </div>
+
+              <span class="status-badge">
+                {test.status}
+              </span>
+
+            </div>
+
+
+            <div class="test-topic">
+
+              <span>TEST TOPIC</span>
+
+              <strong>
+                {test.topic}
+              </strong>
+
+            </div>
+
+
+            <div class="test-details">
+
+              <div>
+                <small>DATE</small>
+                <strong>{test.date}</strong>
+                <span>{test.day}</span>
+              </div>
+
+              <div>
+                <small>TIME</small>
+                <strong>{test.time}</strong>
+              </div>
+
+            </div>
+
+          </article>
+
+        ))}
+
+      </section>
+
+
+      <!-- PREPARATION NOTE -->
+      <section class="test-note">
+
+        <div class="note-icon">
+          !
+        </div>
+
+        <div>
+
+          <strong>Prepare ahead</strong>
+
+          <p>
+            Test topics and schedules may be updated by faculty.
+            Check the Notices section regularly for any changes.
+          </p>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <Footer />
+
+  </body>
+</html>
+
+
+<style>
+
+  /* ================================
+     CONTAINERS
+  ================================= */
+
+  .page-container,
+  .page-main {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+
+  /* ================================
+     HERO
+  ================================= */
+
+  .tests-hero {
+    background:
+      linear-gradient(
+        135deg,
+        #0A1931,
+        #1A3D63
+      );
+
+    color: white;
+
+    padding: 34px 0 42px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 28px;
+
+    color: rgba(255,255,255,0.65);
+
+    font-size: 0.78rem;
+  }
+
+  .breadcrumb a {
+    color: white;
+    text-decoration: none;
+  }
+
+  .hero-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 30px;
+  }
+
+  .eyebrow-light {
+    margin: 0 0 8px;
+
+    color: rgba(255,255,255,0.65);
+
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    letter-spacing: 0.13em;
+  }
+
+  .hero-content h1 {
+    margin: 0;
+
+    font-size: clamp(2rem, 4vw, 2.8rem);
+
+    line-height: 1.1;
+  }
+
+  .hero-content p {
+    max-width: 580px;
+
+    margin: 10px 0 0;
+
+    color: rgba(255,255,255,0.72);
+
+    line-height: 1.6;
+  }
+
+  .student-badge {
+    min-width: 150px;
+
+    padding: 13px 17px;
+
+    border: 1px solid rgba(255,255,255,0.18);
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.08);
+  }
+
+  .student-badge span {
+    display: block;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .student-badge small {
+    display: block;
+
+    margin-top: 3px;
+
+    color: rgba(255,255,255,0.6);
+  }
+
+
+  /* ================================
+     MAIN
+  ================================= */
+
+  .page-main {
+    padding: 32px 0 65px;
+  }
+
+
+  /* ================================
+     PORTAL NAV
+  ================================= */
+
+  .portal-nav {
+    display: flex;
+    gap: 8px;
+
+    margin-bottom: 38px;
+    padding: 8px;
+
+    overflow-x: auto;
+
+    background: white;
+
+    border: 1px solid #e5eaf0;
+
+    border-radius: 14px;
+
+    box-shadow:
+      0 5px 18px rgba(10,25,49,0.04);
+
+    scrollbar-width: thin;
+  }
+
+  .portal-nav a {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    flex-shrink: 0;
+
+    padding: 10px 14px;
+
+    border-radius: 9px;
+
+    color: #64748b;
+
+    font-size: 0.78rem;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: 0.2s ease;
+  }
+
+  .portal-nav a:hover {
+    background: #f6fafd;
+    color: #1A3D63;
+  }
+
+  .portal-nav a.active {
+    background: #0A1931;
+    color: white;
+  }
+
+  .portal-nav a span {
+    font-size: 0.95rem;
+  }
+
+
+  /* ================================
+     INTRO
+  ================================= */
+
+  .tests-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-bottom: 24px;
+  }
+
+  .eyebrow {
+    margin: 0 0 6px;
+
+    color: #4A7FA7;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    letter-spacing: 0.13em;
+  }
+
+  .tests-intro h2 {
+    margin: 0;
+
+    color: #0A1931;
+
+    font-size: 1.7rem;
+  }
+
+  .tests-intro p {
+    margin: 7px 0 0;
+
+    color: #64748b;
+
+    font-size: 0.85rem;
+  }
+
+  .test-count {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 14px;
+
+    border: 1px solid #dbe7ef;
+
+    border-radius: 10px;
+
+    background: #f6fafd;
+
+    white-space: nowrap;
+  }
+
+  .test-count strong {
+    color: #0A1931;
+
+    font-size: 1.1rem;
+  }
+
+  .test-count span {
+    color: #64748b;
+
+    font-size: 0.72rem;
+  }
+
+
+  /* ================================
+     DESKTOP TABLE
+  ================================= */
+
+  .desktop-tests {
+    overflow: hidden;
+
+    background: white;
+
+    border: 1px solid #e5eaf0;
+
+    border-radius: 16px;
+
+    box-shadow:
+      0 6px 24px rgba(10,25,49,0.045);
+  }
+
+  .test-table {
+    width: 100%;
+  }
+
+  .table-header,
+  .table-row {
+    display: grid;
+
+    grid-template-columns:
+      1.1fr
+      1.55fr
+      1.1fr
+      1.35fr
+      0.8fr;
+
+    align-items: center;
+  }
+
+  .table-header {
+    min-height: 48px;
+
+    background: #f6fafd;
+
+    border-bottom: 1px solid #e5eaf0;
+
+    color: #64748b;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.04em;
+  }
+
+  .table-header span,
+  .table-row > div {
+    padding: 14px 16px;
+  }
+
+  .table-row {
+    min-height: 70px;
+
+    border-bottom: 1px solid #edf1f5;
+  }
+
+  .table-row:last-child {
+    border-bottom: none;
+  }
+
+  .table-row:hover {
+    background: #fbfdff;
+  }
+
+
+  /* ================================
+     TABLE CELLS
+  ================================= */
+
+  .subject-cell {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: #0A1931;
+
+    font-size: 0.84rem;
+  }
+
+  .subject-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #4A7FA7;
+  }
+
+  .topic-cell {
+    color: #64748b;
+
+    font-size: 0.78rem;
+  }
+
+  .date-cell strong {
+    display: block;
+
+    color: #1A3D63;
+
+    font-size: 0.78rem;
+  }
+
+  .date-cell small {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #94a3b8;
+
+    font-size: 0.68rem;
+  }
+
+  .time-cell {
+    color: #64748b;
+
+    font-size: 0.75rem;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 9px;
+
+    border-radius: 20px;
+
+    background: #edf7f1;
+
+    color: #2f7650;
+
+    font-size: 0.64rem;
+    font-weight: 700;
+  }
+
+
+  /* ================================
+     MOBILE TESTS
+  ================================= */
+
+  .mobile-tests {
+    display: none;
+  }
+
+
+  /* ================================
+     NOTE
+  ================================= */
+
+  .test-note {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    margin-top: 20px;
+
+    padding: 18px;
+
+    border: 1px solid #dbe7ef;
+
+    border-radius: 14px;
+
+    background: #f6fafd;
+  }
+
+  .note-icon {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #1A3D63;
+
+    color: white;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .test-note strong {
+    display: block;
+
+    color: #0A1931;
+
+    font-size: 0.82rem;
+  }
+
+  .test-note p {
+    margin: 4px 0 0;
+
+    color: #64748b;
+
+    font-size: 0.76rem;
+
+    line-height: 1.6;
+  }
+
+
+  /* ================================
+     TABLET
+  ================================= */
+
+  @media (max-width: 850px) {
+
+    .table-header,
+    .table-row {
+      grid-template-columns:
+        1.1fr
+        1.5fr
+        1.1fr
+        1fr;
+    }
+
+    .table-header span:nth-child(4),
+    .table-row .time-cell {
+      display: none;
+    }
+
+  }
+
+
+  /* ================================
+     MOBILE
+  ================================= */
+
+  @media (max-width: 640px) {
+
+    .page-container,
+    .page-main {
+      width: calc(100% - 28px);
+    }
+
+    .tests-hero {
+      padding: 27px 0 32px;
+    }
+
+    .breadcrumb {
+      margin-bottom: 22px;
+    }
+
+    .hero-content {
+      flex-direction: column;
+      align-items: flex-start;
+
+      gap: 18px;
+    }
+
+    .hero-content h1 {
+      font-size: 1.9rem;
+    }
+
+    .hero-content p {
+      font-size: 0.82rem;
+    }
+
+    .student-badge {
+      width: 100%;
+
+      box-sizing: border-box;
+    }
+
+    .page-main {
+      padding: 24px 0 50px;
+    }
+
+    .portal-nav {
+      margin-bottom: 28px;
+
+      border-radius: 12px;
+    }
+
+    .portal-nav a {
+      padding: 9px 12px;
+
+      font-size: 0.72rem;
+    }
+
+    .tests-intro {
+      display: block;
+    }
+
+    .tests-intro h2 {
+      font-size: 1.45rem;
+    }
+
+    .test-count {
+      display: inline-flex;
+
+      margin-top: 12px;
+    }
+
+    .desktop-tests {
+      display: none;
+    }
+
+    .mobile-tests {
+      display: flex;
+      flex-direction: column;
+
+      gap: 13px;
+    }
+
+    .test-card {
+      padding: 17px;
+
+      background: white;
+
+      border: 1px solid #e5eaf0;
+
+      border-radius: 14px;
+
+      box-shadow:
+        0 4px 18px rgba(10,25,49,0.04);
+    }
+
+    .test-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 12px;
+
+      padding-bottom: 14px;
+
+      border-bottom: 1px solid #edf1f5;
+    }
+
+    .subject-heading {
+      display: flex;
+      align-items: center;
+
+      gap: 8px;
+
+      color: #0A1931;
+
+      font-size: 0.86rem;
+    }
+
+    .test-topic {
+      padding: 14px 0;
+    }
+
+    .test-topic span {
+      display: block;
+
+      margin-bottom: 5px;
+
+      color: #94a3b8;
+
+      font-size: 0.6rem;
+      font-weight: 700;
+
+      letter-spacing: 0.08em;
+    }
+
+    .test-topic strong {
+      color: #1A3D63;
+
+      font-size: 0.83rem;
+    }
+
+    .test-details {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 12px;
+
+      padding-top: 13px;
+
+      border-top: 1px solid #edf1f5;
+    }
+
+    .test-details small {
+      display: block;
+
+      margin-bottom: 4px;
+
+      color: #94a3b8;
+
+      font-size: 0.6rem;
+      font-weight: 700;
+    }
+
+    .test-details strong {
+      display: block;
+
+      color: #0A1931;
+
+      font-size: 0.74rem;
+    }
+
+    .test-details span {
+      display: block;
+
+      margin-top: 2px;
+
+      color: #94a3b8;
+
+      font-size: 0.65rem;
+    }
+
+    .test-note {
+      padding: 15px;
+    }
+
+  }
+
+</style>

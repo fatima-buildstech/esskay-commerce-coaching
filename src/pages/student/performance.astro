@@ -1,0 +1,340 @@
+---
+import '../../styles/global.css';
+import '../../styles/student-performance.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SEOHead from '../../components/SEOHead.astro';
+
+const subjects = [
+  { name: 'Accountancy', short: 'BK & Accounts', score: 88 },
+  { name: 'Economics', short: 'Economics', score: 85 },
+  { name: 'Mathematics', short: 'Mathematics', score: 92 },
+  { name: 'English', short: 'English', score: 86 },
+  { name: 'OCM', short: 'Organization of Commerce', score: 89 },
+  { name: 'SP', short: 'Secretarial Practice', score: 84 },
+  { name: 'IT', short: 'Information Technology', score: 91 },
+];
+
+const overall = 88;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta name="generator" content={Astro.generator} />
+
+    <title>Performance - Esskay Student Portal</title>
+
+    <meta
+      name="description"
+      content="View your subject-wise academic progress at Esskay Commerce Coaching."
+    />
+
+    <SEOHead />
+  </head>
+
+  <body class="bg-background text-foreground">
+
+    <Header currentPage="Student Portal" />
+
+    <!-- HERO -->
+    <section class="performance-hero">
+
+      <div class="performance-container">
+
+        <div class="performance-breadcrumb">
+          <a href="/student">Student Portal</a>
+          <span>›</span>
+          <span>Performance</span>
+        </div>
+
+        <div class="performance-hero-content">
+
+          <div>
+            <p class="performance-eyebrow">
+              STUDENT PORTAL
+            </p>
+
+            <h1>
+              Your Performance
+            </h1>
+
+            <p>
+              Track your progress across all your subjects.
+            </p>
+          </div>
+
+          <div class="performance-student">
+
+            <span>
+              Priya Sharma
+            </span>
+
+            <small>
+              12th Commerce
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MAIN -->
+    <main class="performance-main">
+
+      <!-- PORTAL NAV -->
+      <nav class="performance-nav" aria-label="Student portal navigation">
+
+        <a href="/student">
+          <span>⌂</span>
+          Dashboard
+        </a>
+
+        <a href="/student/timetable">
+          <span>◫</span>
+          Timetable
+        </a>
+
+        <a href="/student/materials">
+          <span>▤</span>
+          Materials
+        </a>
+
+        <a href="/student/tests">
+          <span>✓</span>
+          Tests
+        </a>
+
+        <a href="/student/performance" class="active">
+          <span>↗</span>
+          Performance
+        </a>
+
+        <a href="/student/notices">
+          <span>!</span>
+          Notices
+        </a>
+
+        <a href="/student/profile">
+          <span>○</span>
+          Profile
+        </a>
+
+      </nav>
+
+
+      <!-- OVERVIEW -->
+      <section class="performance-overview">
+
+        <div class="overview-copy">
+
+          <p class="section-eyebrow">
+            OVERALL PROGRESS
+          </p>
+
+          <h2>
+            Keep building your momentum.
+          </h2>
+
+          <p>
+            Your current academic progress is based on the latest
+            subject-wise updates provided by your faculty.
+          </p>
+
+        </div>
+
+
+        <div class="overall-score">
+
+          <div class="score-circle">
+
+            <div>
+              <strong>{overall}%</strong>
+              <span>Overall</span>
+            </div>
+
+          </div>
+
+          <p>
+            Current Progress
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- SUBJECT PERFORMANCE -->
+      <section class="subjects-section">
+
+        <div class="subjects-heading">
+
+          <div>
+
+            <p class="section-eyebrow">
+              SUBJECT-WISE
+            </p>
+
+            <h2>
+              Your Progress
+            </h2>
+
+            <p>
+              Latest progress reported by your faculty.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- DESKTOP -->
+        <div class="desktop-performance">
+
+          <div class="performance-table">
+
+            <div class="performance-table-header">
+
+              <span>Subject</span>
+              <span>Progress</span>
+              <span>Score</span>
+
+            </div>
+
+
+            {subjects.map((subject) => (
+
+              <div class="performance-row">
+
+                <div class="performance-subject">
+
+                  <span class="performance-dot"></span>
+
+                  <div>
+
+                    <strong>
+                      {subject.name}
+                    </strong>
+
+                    <small>
+                      {subject.short}
+                    </small>
+
+                  </div>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                  <div
+                    class="progress-fill"
+                    style={`width: ${subject.score}%`}
+                  ></div>
+
+                </div>
+
+
+                <strong class="performance-score">
+                  {subject.score}%
+                </strong>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </div>
+
+
+        <!-- MOBILE -->
+        <div class="mobile-performance">
+
+          {subjects.map((subject) => (
+
+            <article class="performance-card">
+
+              <div class="performance-card-header">
+
+                <div class="performance-card-subject">
+
+                  <span class="performance-dot"></span>
+
+                  <div>
+
+                    <strong>
+                      {subject.name}
+                    </strong>
+
+                    <small>
+                      {subject.short}
+                    </small>
+
+                  </div>
+
+                </div>
+
+                <strong class="mobile-score">
+                  {subject.score}%
+                </strong>
+
+              </div>
+
+
+              <div class="mobile-progress">
+
+                <div
+                  class="mobile-progress-fill"
+                  style={`width: ${subject.score}%`}
+                ></div>
+
+              </div>
+
+            </article>
+
+          ))}
+
+        </div>
+
+      </section>
+
+
+      <!-- INFORMATION NOTE -->
+      <section class="performance-note">
+
+        <div class="performance-note-icon">
+          i
+        </div>
+
+        <div>
+
+          <strong>
+            About your progress
+          </strong>
+
+          <p>
+            Progress percentages are updated by your respective subject
+            faculty. If you have any questions about your progress,
+            please speak with your faculty.
+          </p>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <Footer />
+
+  </body>
+</html>

@@ -1,0 +1,636 @@
+---
+import '../../../styles/global.css';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import SEOHead from '../../../components/SEOHead.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>Notices - Admin Portal | Esskay Commerce Coaching</title>
+
+    <meta
+      name="description"
+      content="Manage announcements and notices for Esskay Commerce Coaching."
+    />
+
+    <SEOHead />
+  </head>
+
+  <body class="bg-background text-foreground overflow-x-hidden">
+
+    <Header currentPage="Admin Portal" />
+
+    <!-- PAGE HEADER -->
+    <section class="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-7 sm:py-8">
+      <div class="container mx-auto px-4">
+
+        <p class="text-sm font-medium text-primary-foreground/75 mb-2">
+          Admin Portal
+        </p>
+
+        <h1 class="text-3xl sm:text-4xl font-bold mb-2">
+          Notices & Announcements
+        </h1>
+
+        <p class="text-sm sm:text-base text-primary-foreground/90">
+          Publish and manage important updates for students and faculty.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- QUICK ACCESS -->
+    <nav class="bg-white border-b border-border shadow-sm">
+
+      <div class="container mx-auto px-4">
+
+        <div class="flex gap-2 overflow-x-auto py-3 scrollbar-hide">
+
+          <a href="/admin"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition">
+            Dashboard
+          </a>
+
+          <a href="/admin/students"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition">
+            Students
+          </a>
+
+          <a href="/admin/faculty"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition">
+            Faculty
+          </a>
+
+          <a href="/admin/admissions"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition">
+            Admissions
+          </a>
+
+          <a href="/admin/attendance"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition">
+            Attendance
+          </a>
+
+          <a href="/admin/fees"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition">
+            Fees
+          </a>
+
+          <a href="/admin/classes"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition">
+            Classes
+          </a>
+
+          <a href="/admin/notices"
+            class="shrink-0 px-4 py-2 rounded-lg bg-accent text-accent-foreground font-semibold text-sm">
+            Notices
+          </a>
+
+          <a href="/admin/profile"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition">
+            Profile
+          </a>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+
+    <!-- MAIN -->
+    <main class="py-8 sm:py-10">
+
+      <div class="container mx-auto px-4">
+
+        <!-- TOP BAR -->
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-7">
+
+          <div>
+
+            <p class="text-sm font-medium text-accent">
+              Communication Center
+            </p>
+
+            <h2 class="text-2xl sm:text-3xl font-bold">
+              Notice Management
+            </h2>
+
+            <p class="text-sm text-foreground/60 mt-2">
+              Create, publish and manage announcements.
+            </p>
+
+          </div>
+
+          <button
+            onclick="createNotice()"
+            class="w-full sm:w-auto px-5 py-3 bg-accent text-accent-foreground font-semibold rounded-lg hover:shadow-lg transition"
+          >
+            + Create Notice
+          </button>
+
+        </div>
+
+
+        <!-- STATS -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+
+          <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-accent">
+
+            <p class="text-xs sm:text-sm font-semibold text-foreground/60">
+              Published
+            </p>
+
+            <p class="text-2xl sm:text-3xl font-bold text-accent mt-2">
+              18
+            </p>
+
+            <p class="text-xs text-foreground/50 mt-1">
+              Active notices
+            </p>
+
+          </div>
+
+
+          <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-green-500">
+
+            <p class="text-xs sm:text-sm font-semibold text-foreground/60">
+              This Month
+            </p>
+
+            <p class="text-2xl sm:text-3xl font-bold text-green-600 mt-2">
+              6
+            </p>
+
+            <p class="text-xs text-foreground/50 mt-1">
+              New notices
+            </p>
+
+          </div>
+
+
+          <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-blue-500">
+
+            <p class="text-xs sm:text-sm font-semibold text-foreground/60">
+              Students Reached
+            </p>
+
+            <p class="text-2xl sm:text-3xl font-bold text-blue-600 mt-2">
+              116
+            </p>
+
+            <p class="text-xs text-foreground/50 mt-1">
+              Across all classes
+            </p>
+
+          </div>
+
+
+          <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-purple-500">
+
+            <p class="text-xs sm:text-sm font-semibold text-foreground/60">
+              Drafts
+            </p>
+
+            <p class="text-2xl sm:text-3xl font-bold text-purple-600 mt-2">
+              2
+            </p>
+
+            <p class="text-xs text-foreground/50 mt-1">
+              Not published
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- FILTER -->
+        <section class="bg-white rounded-xl p-5 sm:p-6 shadow-sm mb-8">
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+            <div>
+
+              <label class="block text-sm font-semibold mb-2">
+                Search Notice
+              </label>
+
+              <input
+                type="text"
+                placeholder="Search announcements..."
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              />
+
+            </div>
+
+
+            <div>
+
+              <label class="block text-sm font-semibold mb-2">
+                Audience
+              </label>
+
+              <select
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              >
+                <option>Everyone</option>
+                <option>Students</option>
+                <option>Faculty</option>
+                <option>11th Commerce</option>
+                <option>12th Commerce</option>
+              </select>
+
+            </div>
+
+
+            <div>
+
+              <label class="block text-sm font-semibold mb-2">
+                Status
+              </label>
+
+              <select
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              >
+                <option>All Notices</option>
+                <option>Published</option>
+                <option>Draft</option>
+                <option>Archived</option>
+              </select>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- NOTICE LIST -->
+        <section class="space-y-4">
+
+
+          <!-- NOTICE 1 -->
+          <article class="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-border">
+
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+
+              <div class="flex gap-3">
+
+                <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center shrink-0">
+                  📢
+                </div>
+
+                <div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+
+                    <h3 class="font-bold text-lg">
+                      Examination Schedule Released
+                    </h3>
+
+                    <span class="bg-green-50 text-green-600 px-2 py-1 rounded-full text-xs font-semibold">
+                      Published
+                    </span>
+
+                  </div>
+
+                  <p class="text-sm text-foreground/60 mt-1">
+                    Published on Aug 1, 2026
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <span class="text-xs font-semibold text-accent bg-accent/10 px-3 py-1.5 rounded-full w-fit">
+                Everyone
+              </span>
+
+            </div>
+
+
+            <p class="text-sm text-foreground/70 mt-4 leading-6">
+              The upcoming examination schedule has been released.
+              Students are requested to check their respective timetable
+              and prepare accordingly.
+            </p>
+
+
+            <div class="mt-5 pt-4 border-t border-border flex flex-wrap gap-2">
+
+              <button
+                onclick="editNotice('Examination Schedule Released')"
+                class="px-4 py-2 bg-accent text-accent-foreground rounded-lg text-sm font-semibold hover:shadow-md transition"
+              >
+                Edit
+              </button>
+
+              <button
+                onclick="archiveNotice('Examination Schedule Released')"
+                class="px-4 py-2 border border-border rounded-lg text-sm font-semibold hover:bg-background transition"
+              >
+                Archive
+              </button>
+
+            </div>
+
+          </article>
+
+
+          <!-- NOTICE 2 -->
+          <article class="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-border">
+
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+
+              <div class="flex gap-3">
+
+                <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
+                  📅
+                </div>
+
+                <div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+
+                    <h3 class="font-bold text-lg">
+                      Independence Day Holiday
+                    </h3>
+
+                    <span class="bg-green-50 text-green-600 px-2 py-1 rounded-full text-xs font-semibold">
+                      Published
+                    </span>
+
+                  </div>
+
+                  <p class="text-sm text-foreground/60 mt-1">
+                    Published on Jul 31, 2026
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <span class="text-xs font-semibold text-accent bg-accent/10 px-3 py-1.5 rounded-full w-fit">
+                Students
+              </span>
+
+            </div>
+
+
+            <p class="text-sm text-foreground/70 mt-4 leading-6">
+              The coaching centre will remain closed on August 15
+              on account of Independence Day.
+            </p>
+
+
+            <div class="mt-5 pt-4 border-t border-border flex flex-wrap gap-2">
+
+              <button
+                onclick="editNotice('Independence Day Holiday')"
+                class="px-4 py-2 bg-accent text-accent-foreground rounded-lg text-sm font-semibold hover:shadow-md transition"
+              >
+                Edit
+              </button>
+
+              <button
+                onclick="archiveNotice('Independence Day Holiday')"
+                class="px-4 py-2 border border-border rounded-lg text-sm font-semibold hover:bg-background transition"
+              >
+                Archive
+              </button>
+
+            </div>
+
+          </article>
+
+
+          <!-- NOTICE 3 -->
+          <article class="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-border">
+
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+
+              <div class="flex gap-3">
+
+                <div class="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center shrink-0">
+                  👨‍👩‍👧
+                </div>
+
+                <div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+
+                    <h3 class="font-bold text-lg">
+                      Parent Meeting
+                    </h3>
+
+                    <span class="bg-green-50 text-green-600 px-2 py-1 rounded-full text-xs font-semibold">
+                      Published
+                    </span>
+
+                  </div>
+
+                  <p class="text-sm text-foreground/60 mt-1">
+                    Published on Jul 30, 2026
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <span class="text-xs font-semibold text-accent bg-accent/10 px-3 py-1.5 rounded-full w-fit">
+                12th Commerce
+              </span>
+
+            </div>
+
+
+            <p class="text-sm text-foreground/70 mt-4 leading-6">
+              A parent-teacher meeting will be conducted for
+              12th Commerce students. Parents are requested to attend
+              the meeting as per the scheduled time.
+            </p>
+
+
+            <div class="mt-5 pt-4 border-t border-border flex flex-wrap gap-2">
+
+              <button
+                onclick="editNotice('Parent Meeting')"
+                class="px-4 py-2 bg-accent text-accent-foreground rounded-lg text-sm font-semibold hover:shadow-md transition"
+              >
+                Edit
+              </button>
+
+              <button
+                onclick="archiveNotice('Parent Meeting')"
+                class="px-4 py-2 border border-border rounded-lg text-sm font-semibold hover:bg-background transition"
+              >
+                Archive
+              </button>
+
+            </div>
+
+          </article>
+
+
+          <!-- DRAFT -->
+          <article class="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-dashed border-purple-300">
+
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+
+              <div class="flex gap-3">
+
+                <div class="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center shrink-0">
+                  📝
+                </div>
+
+                <div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+
+                    <h3 class="font-bold text-lg">
+                      Upcoming Test Reminder
+                    </h3>
+
+                    <span class="bg-purple-50 text-purple-600 px-2 py-1 rounded-full text-xs font-semibold">
+                      Draft
+                    </span>
+
+                  </div>
+
+                  <p class="text-sm text-foreground/60 mt-1">
+                    Last edited Aug 2, 2026
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <span class="text-xs font-semibold text-accent bg-accent/10 px-3 py-1.5 rounded-full w-fit">
+                11th Commerce
+              </span>
+
+            </div>
+
+
+            <p class="text-sm text-foreground/70 mt-4 leading-6">
+              Reminder about the upcoming internal assessment test.
+            </p>
+
+
+            <div class="mt-5 pt-4 border-t border-border flex flex-wrap gap-2">
+
+              <button
+                onclick="editNotice('Upcoming Test Reminder')"
+                class="px-4 py-2 bg-accent text-accent-foreground rounded-lg text-sm font-semibold hover:shadow-md transition"
+              >
+                Edit Draft
+              </button>
+
+              <button
+                onclick="publishNotice('Upcoming Test Reminder')"
+                class="px-4 py-2 border border-green-500 text-green-600 rounded-lg text-sm font-semibold hover:bg-green-50 transition"
+              >
+                Publish
+              </button>
+
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- BACKEND NOTE -->
+        <section class="bg-white rounded-xl p-5 sm:p-6 shadow-sm mt-8">
+
+          <div class="flex items-start gap-3">
+
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+              📢
+            </div>
+
+            <div>
+
+              <h3 class="font-bold">
+                Notice System
+              </h3>
+
+              <p class="text-sm text-foreground/60 mt-1">
+                Notice creation, publishing, audience targeting,
+                editing and archiving will be connected to Firebase
+                during the backend phase.
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+
+    <Footer />
+
+
+    <script>
+
+      function createNotice() {
+        alert(
+          'Create Notice form will be connected to Firebase later.'
+        );
+      }
+
+
+      function editNotice(title) {
+        alert(
+          `Editing: ${title}\n\nNotice editing will be connected to Firebase later.`
+        );
+      }
+
+
+      function archiveNotice(title) {
+        alert(
+          `Archive: ${title}\n\nArchiving will be connected to Firebase later.`
+        );
+      }
+
+
+      function publishNotice(title) {
+        alert(
+          `Publish: ${title}\n\nPublishing will be connected to Firebase later.`
+        );
+      }
+
+    </script>
+
+
+    <style>
+
+      .scrollbar-hide {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+
+    </style>
+
+  </body>
+</html>

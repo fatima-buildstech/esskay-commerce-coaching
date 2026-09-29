@@ -1,0 +1,473 @@
+---
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SEOHead from '../../components/SEOHead.astro'
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>Materials - Faculty Portal | Esskay Commerce Coaching</title>
+
+    <meta
+      name="description"
+      content="Manage subject study materials for Esskay Commerce Coaching students."
+    />
+
+    <SEOHead />
+  </head>
+
+  <body class="bg-background text-foreground overflow-x-hidden">
+
+    <Header currentPage="Faculty Portal" />
+
+    <!-- =========================
+         PAGE HEADER
+    ========================== -->
+
+    <section class="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-7 sm:py-8">
+
+      <div class="container mx-auto px-4">
+
+        <p class="text-sm font-medium text-primary-foreground/75 mb-2">
+          Faculty Portal
+        </p>
+
+        <h1 class="text-3xl sm:text-4xl font-bold mb-2">
+          Study Materials
+        </h1>
+
+        <p class="text-sm sm:text-base text-primary-foreground/90">
+          Book Keeping &amp; Accountancy
+          <span class="mx-1">•</span>
+          Student Resources
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         QUICK ACCESS
+    ========================== -->
+
+    <nav class="bg-white border-b border-border shadow-sm">
+
+      <div class="container mx-auto px-4">
+
+        <div class="flex gap-2 overflow-x-auto py-3 scrollbar-hide">
+
+          <a
+            href="/faculty"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Dashboard
+          </a>
+
+          <a
+            href="/faculty/classes"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Classes
+          </a>
+
+          <a
+            href="/faculty/materials"
+            class="shrink-0 px-4 py-2 rounded-lg bg-accent text-accent-foreground font-semibold text-sm"
+          >
+            Materials
+          </a>
+
+          <a
+            href="/faculty/tests"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Tests
+          </a>
+
+          <a
+            href="/faculty/notices"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Notices
+          </a>
+
+          <a
+            href="/faculty/profile"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Profile
+          </a>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="py-8 sm:py-10 bg-background">
+
+      <div class="container mx-auto px-4">
+
+
+        <!-- INTRO -->
+
+        <div class="mb-7">
+
+          <p class="text-sm font-medium text-accent">
+            Subject Resources
+          </p>
+
+          <h2 class="text-2xl sm:text-3xl font-bold">
+            Manage Materials
+          </h2>
+
+          <p class="text-sm text-foreground/60 mt-2 max-w-2xl">
+            Upload and manage study resources that your students can access.
+          </p>
+
+        </div>
+
+
+        <!-- =========================
+             UPLOAD SECTION
+        ========================== -->
+
+        <section class="bg-white rounded-xl p-5 sm:p-6 shadow-sm mb-8">
+
+          <div class="flex items-start gap-3 mb-5">
+
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-xl shrink-0">
+              +
+            </div>
+
+            <div>
+
+              <h3 class="text-xl font-bold">
+                Upload New Material
+              </h3>
+
+              <p class="text-sm text-foreground/60 mt-1">
+                Share notes, PDFs, question papers, or other study resources.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="grid sm:grid-cols-2 gap-4">
+
+            <!-- TITLE -->
+
+            <div class="sm:col-span-2">
+
+              <label class="block text-sm font-semibold mb-2">
+                Material Title
+              </label>
+
+              <input
+                type="text"
+                placeholder="e.g. Partnership Accounts - Chapter 5 Notes"
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              />
+
+            </div>
+
+
+            <!-- CLASS -->
+
+            <div>
+
+              <label class="block text-sm font-semibold mb-2">
+                Class
+              </label>
+
+              <select
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              >
+                <option>11th Commerce</option>
+                <option>12th Commerce</option>
+              </select>
+
+            </div>
+
+
+            <!-- MATERIAL TYPE -->
+
+            <div>
+
+              <label class="block text-sm font-semibold mb-2">
+                Material Type
+              </label>
+
+              <select
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              >
+                <option>Notes</option>
+                <option>Question Paper</option>
+                <option>Solutions</option>
+                <option>Reference Material</option>
+              </select>
+
+            </div>
+
+
+            <!-- FILE -->
+
+            <div class="sm:col-span-2">
+
+              <label class="block text-sm font-semibold mb-2">
+                Select File
+              </label>
+
+              <label class="flex flex-col items-center justify-center w-full min-h-32 border-2 border-dashed border-accent/40 rounded-xl cursor-pointer hover:bg-accent/5 transition px-4 text-center">
+
+                <span class="text-2xl mb-2">
+                  📄
+                </span>
+
+                <span class="text-sm font-semibold text-accent">
+                  Choose a file
+                </span>
+
+                <span class="text-xs text-foreground/50 mt-1">
+                  PDF, DOC, DOCX or other supported files
+                </span>
+
+                <input
+                  type="file"
+                  class="hidden"
+                />
+
+              </label>
+
+            </div>
+
+          </div>
+
+
+          <div class="flex justify-end mt-5">
+
+            <button
+              onclick="alert('File upload will be connected to Firebase later.')"
+              class="w-full sm:w-auto px-6 py-3 bg-accent text-accent-foreground font-semibold rounded-lg hover:shadow-lg transition"
+            >
+              Upload Material
+            </button>
+
+          </div>
+
+        </section>
+
+
+        <!-- =========================
+             UPLOADED MATERIALS
+        ========================== -->
+
+        <section class="bg-white rounded-xl p-5 sm:p-6 shadow-sm">
+
+          <div class="flex items-center justify-between gap-3 mb-5">
+
+            <div>
+
+              <p class="text-sm font-medium text-accent">
+                Your Resources
+              </p>
+
+              <h3 class="text-xl sm:text-2xl font-bold">
+                Uploaded Materials
+              </h3>
+
+            </div>
+
+            <span class="hidden sm:block text-sm text-foreground/55">
+              4 materials
+            </span>
+
+          </div>
+
+
+          <div class="space-y-3">
+
+
+            <!-- MATERIAL 1 -->
+
+            <div class="border border-border rounded-xl p-4 hover:bg-accent/5 transition">
+
+              <div class="flex items-start gap-3">
+
+                <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center shrink-0 text-red-500">
+                  PDF
+                </div>
+
+                <div class="flex-1 min-w-0">
+
+                  <p class="font-semibold text-sm sm:text-base">
+                    Partnership Accounts - Chapter 5 Notes
+                  </p>
+
+                  <p class="text-xs text-foreground/55 mt-1">
+                    12th Commerce
+                    <span class="mx-1">•</span>
+                    Uploaded Aug 1
+                  </p>
+
+                </div>
+
+                <button
+                  onclick="alert('Delete functionality will be connected to Firebase later.')"
+                  class="text-xs font-semibold text-red-500 hover:text-red-700 shrink-0"
+                >
+                  Delete
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- MATERIAL 2 -->
+
+            <div class="border border-border rounded-xl p-4 hover:bg-accent/5 transition">
+
+              <div class="flex items-start gap-3">
+
+                <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center shrink-0 text-red-500">
+                  PDF
+                </div>
+
+                <div class="flex-1 min-w-0">
+
+                  <p class="font-semibold text-sm sm:text-base">
+                    Depreciation Methods - Revision Notes
+                  </p>
+
+                  <p class="text-xs text-foreground/55 mt-1">
+                    11th Commerce
+                    <span class="mx-1">•</span>
+                    Uploaded Jul 30
+                  </p>
+
+                </div>
+
+                <button
+                  onclick="alert('Delete functionality will be connected to Firebase later.')"
+                  class="text-xs font-semibold text-red-500 hover:text-red-700 shrink-0"
+                >
+                  Delete
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- MATERIAL 3 -->
+
+            <div class="border border-border rounded-xl p-4 hover:bg-accent/5 transition">
+
+              <div class="flex items-start gap-3">
+
+                <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center shrink-0 text-red-500">
+                  PDF
+                </div>
+
+                <div class="flex-1 min-w-0">
+
+                  <p class="font-semibold text-sm sm:text-base">
+                    Practice Problems - Accounts
+                  </p>
+
+                  <p class="text-xs text-foreground/55 mt-1">
+                    12th Commerce
+                    <span class="mx-1">•</span>
+                    Uploaded Jul 28
+                  </p>
+
+                </div>
+
+                <button
+                  onclick="alert('Delete functionality will be connected to Firebase later.')"
+                  class="text-xs font-semibold text-red-500 hover:text-red-700 shrink-0"
+                >
+                  Delete
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- MATERIAL 4 -->
+
+            <div class="border border-border rounded-xl p-4 hover:bg-accent/5 transition">
+
+              <div class="flex items-start gap-3">
+
+                <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center shrink-0 text-red-500">
+                  PDF
+                </div>
+
+                <div class="flex-1 min-w-0">
+
+                  <p class="font-semibold text-sm sm:text-base">
+                    Previous Test - Solution Key
+                  </p>
+
+                  <p class="text-xs text-foreground/55 mt-1">
+                    11th Commerce
+                    <span class="mx-1">•</span>
+                    Uploaded Jul 25
+                  </p>
+
+                </div>
+
+                <button
+                  onclick="alert('Delete functionality will be connected to Firebase later.')"
+                  class="text-xs font-semibold text-red-500 hover:text-red-700 shrink-0"
+                >
+                  Delete
+                </button>
+
+              </div>
+
+            </div>
+
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+
+    <Footer />
+
+
+    <style>
+      .scrollbar-hide {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+
+  </body>
+</html>

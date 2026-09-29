@@ -1,0 +1,729 @@
+/* =========================================
+   ESSKAY — STUDENT PERFORMANCE
+========================================= */
+
+.performance-container,
+.performance-main {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.performance-hero {
+  background: linear-gradient(
+    135deg,
+    #0A1931,
+    #1A3D63
+  );
+
+  color: white;
+
+  padding: 34px 0 42px;
+}
+
+.performance-breadcrumb {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 28px;
+
+  color: rgba(255,255,255,0.65);
+
+  font-size: 0.78rem;
+}
+
+.performance-breadcrumb a {
+  color: white;
+  text-decoration: none;
+}
+
+.performance-hero-content {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 30px;
+}
+
+.performance-eyebrow {
+  margin: 0 0 8px;
+
+  color: rgba(255,255,255,0.65);
+
+  font-size: 0.7rem;
+  font-weight: 700;
+
+  letter-spacing: 0.13em;
+}
+
+.performance-hero h1 {
+  margin: 0;
+
+  font-size: clamp(2rem, 4vw, 2.8rem);
+
+  line-height: 1.1;
+}
+
+.performance-hero-content > div:first-child > p:last-child {
+  max-width: 580px;
+
+  margin: 10px 0 0;
+
+  color: rgba(255,255,255,0.72);
+
+  line-height: 1.6;
+}
+
+.performance-student {
+  min-width: 150px;
+
+  padding: 13px 17px;
+
+  border: 1px solid rgba(255,255,255,0.18);
+
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.08);
+}
+
+.performance-student span {
+  display: block;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.performance-student small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: rgba(255,255,255,0.6);
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.performance-main {
+  padding: 32px 0 65px;
+}
+
+
+/* =========================================
+   PORTAL NAV
+========================================= */
+
+.performance-nav {
+  display: flex;
+
+  gap: 8px;
+
+  margin-bottom: 38px;
+  padding: 8px;
+
+  overflow-x: auto;
+
+  background: white;
+
+  border: 1px solid #e5eaf0;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 5px 18px rgba(10,25,49,0.04);
+
+  scrollbar-width: thin;
+}
+
+.performance-nav a {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  flex-shrink: 0;
+
+  padding: 10px 14px;
+
+  border-radius: 9px;
+
+  color: #64748b;
+
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  white-space: nowrap;
+
+  transition: 0.2s ease;
+}
+
+.performance-nav a:hover {
+  background: #f6fafd;
+  color: #1A3D63;
+}
+
+.performance-nav a.active {
+  background: #0A1931;
+  color: white;
+}
+
+
+/* =========================================
+   OVERVIEW
+========================================= */
+
+.performance-overview {
+  display: grid;
+
+  grid-template-columns: 1fr 240px;
+
+  align-items: center;
+
+  gap: 40px;
+
+  margin-bottom: 48px;
+  padding: 32px;
+
+  background: white;
+
+  border: 1px solid #e5eaf0;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 6px 24px rgba(10,25,49,0.045);
+}
+
+.section-eyebrow {
+  margin: 0 0 7px;
+
+  color: #4A7FA7;
+
+  font-size: 0.68rem;
+  font-weight: 700;
+
+  letter-spacing: 0.13em;
+}
+
+.overview-copy h2 {
+  margin: 0;
+
+  color: #0A1931;
+
+  font-size: 1.65rem;
+}
+
+.overview-copy > p:last-child {
+  max-width: 600px;
+
+  margin: 9px 0 0;
+
+  color: #64748b;
+
+  font-size: 0.84rem;
+
+  line-height: 1.65;
+}
+
+
+/* =========================================
+   SCORE CIRCLE
+========================================= */
+
+.overall-score {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.score-circle {
+  width: 145px;
+  height: 145px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      white 57%,
+      transparent 58%
+    ),
+    conic-gradient(
+      #4A7FA7 0deg 316.8deg,
+      #e7edf2 316.8deg 360deg
+    );
+}
+
+.score-circle div {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+}
+
+.score-circle strong {
+  color: #0A1931;
+
+  font-size: 1.8rem;
+
+  line-height: 1;
+}
+
+.score-circle span {
+  margin-top: 5px;
+
+  color: #94a3b8;
+
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.overall-score > p {
+  margin: 9px 0 0;
+
+  color: #64748b;
+
+  font-size: 0.7rem;
+}
+
+
+/* =========================================
+   SUBJECT SECTION
+========================================= */
+
+.subjects-section {
+  margin-bottom: 22px;
+}
+
+.subjects-heading {
+  margin-bottom: 20px;
+}
+
+.subjects-heading h2 {
+  margin: 0;
+
+  color: #0A1931;
+
+  font-size: 1.55rem;
+}
+
+.subjects-heading p:last-child {
+  margin: 6px 0 0;
+
+  color: #64748b;
+
+  font-size: 0.8rem;
+}
+
+
+/* =========================================
+   DESKTOP PERFORMANCE
+========================================= */
+
+.desktop-performance {
+  overflow: hidden;
+
+  background: white;
+
+  border: 1px solid #e5eaf0;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 6px 24px rgba(10,25,49,0.045);
+}
+
+.performance-table-header,
+.performance-row {
+  display: grid;
+
+  grid-template-columns:
+    1.25fr
+    2fr
+    100px;
+
+  align-items: center;
+}
+
+.performance-table-header {
+  min-height: 48px;
+
+  background: #f6fafd;
+
+  border-bottom: 1px solid #e5eaf0;
+
+  color: #64748b;
+
+  font-size: 0.68rem;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.04em;
+}
+
+.performance-table-header span,
+.performance-row > div,
+.performance-row > strong {
+  padding: 14px 18px;
+}
+
+.performance-row {
+  min-height: 72px;
+
+  border-bottom: 1px solid #edf1f5;
+}
+
+.performance-row:last-child {
+  border-bottom: none;
+}
+
+.performance-row:hover {
+  background: #fbfdff;
+}
+
+
+/* =========================================
+   SUBJECT
+========================================= */
+
+.performance-subject {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.performance-dot {
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #4A7FA7;
+}
+
+.performance-subject strong {
+  display: block;
+
+  color: #0A1931;
+
+  font-size: 0.82rem;
+}
+
+.performance-subject small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #94a3b8;
+
+  font-size: 0.65rem;
+}
+
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+.progress-track {
+  height: 8px;
+
+  overflow: hidden;
+
+  background: #edf1f5;
+
+  border-radius: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #4A7FA7;
+
+  transition: width 0.5s ease;
+}
+
+.performance-score {
+  color: #1A3D63;
+
+  font-size: 0.82rem;
+
+  text-align: right;
+}
+
+
+/* =========================================
+   MOBILE PERFORMANCE
+========================================= */
+
+.mobile-performance {
+  display: none;
+}
+
+
+/* =========================================
+   NOTE
+========================================= */
+
+.performance-note {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 14px;
+
+  margin-top: 20px;
+
+  padding: 18px;
+
+  border: 1px solid #dbe7ef;
+
+  border-radius: 14px;
+
+  background: #f6fafd;
+}
+
+.performance-note-icon {
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #1A3D63;
+
+  color: white;
+
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.performance-note strong {
+  display: block;
+
+  color: #0A1931;
+
+  font-size: 0.82rem;
+}
+
+.performance-note p {
+  margin: 4px 0 0;
+
+  color: #64748b;
+
+  font-size: 0.76rem;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .performance-container,
+  .performance-main {
+    width: calc(100% - 28px);
+  }
+
+  .performance-hero {
+    padding: 27px 0 32px;
+  }
+
+  .performance-breadcrumb {
+    margin-bottom: 22px;
+  }
+
+  .performance-hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 18px;
+  }
+
+  .performance-hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .performance-hero-content > div:first-child > p:last-child {
+    font-size: 0.82rem;
+  }
+
+  .performance-student {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .performance-main {
+    padding: 24px 0 50px;
+  }
+
+  .performance-nav {
+    margin-bottom: 28px;
+
+    border-radius: 12px;
+  }
+
+  .performance-nav a {
+    padding: 9px 12px;
+
+    font-size: 0.72rem;
+  }
+
+
+  /* OVERVIEW */
+
+  .performance-overview {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    padding: 22px;
+
+    text-align: center;
+  }
+
+  .overview-copy h2 {
+    font-size: 1.4rem;
+  }
+
+  .overview-copy > p:last-child {
+    font-size: 0.78rem;
+  }
+
+  .overall-score {
+    order: -1;
+  }
+
+  .score-circle {
+    width: 125px;
+    height: 125px;
+  }
+
+  .score-circle strong {
+    font-size: 1.55rem;
+  }
+
+
+  /* SUBJECTS */
+
+  .subjects-heading h2 {
+    font-size: 1.4rem;
+  }
+
+  .desktop-performance {
+    display: none;
+  }
+
+  .mobile-performance {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+  .performance-card {
+    padding: 17px;
+
+    background: white;
+
+    border: 1px solid #e5eaf0;
+
+    border-radius: 14px;
+
+    box-shadow:
+      0 4px 18px rgba(10,25,49,0.04);
+  }
+
+  .performance-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 14px;
+  }
+
+  .performance-card-subject {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+  }
+
+  .performance-card-subject strong {
+    display: block;
+
+    color: #0A1931;
+
+    font-size: 0.82rem;
+  }
+
+  .performance-card-subject small {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #94a3b8;
+
+    font-size: 0.63rem;
+  }
+
+  .mobile-score {
+    color: #1A3D63;
+
+    font-size: 0.9rem;
+  }
+
+  .mobile-progress {
+    height: 7px;
+
+    overflow: hidden;
+
+    background: #edf1f5;
+
+    border-radius: 20px;
+  }
+
+  .mobile-progress-fill {
+    height: 100%;
+
+    background: #4A7FA7;
+
+    border-radius: inherit;
+  }
+
+  .performance-note {
+    padding: 15px;
+  }
+
+}

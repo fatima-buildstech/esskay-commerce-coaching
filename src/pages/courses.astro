@@ -2,8 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import RequiredB12HeadScripts from '../components/RequiredB12HeadScripts.astro'
-import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.astro'
+import SEOHead from '../components/SEOHead.astro'
 
 const courses = [
   {
@@ -65,7 +64,7 @@ const courses = [
     <meta name="generator" content={Astro.generator} />
     <title>Courses - Esskay Commerce Coaching</title>
     <meta name="description" content="Comprehensive courses in all Commerce stream subjects for 11th and 12th grade students." />
-    <RequiredB12HeadScripts />
+    <SEOHead />
   </head>
 
   <body class="bg-background text-foreground">
@@ -145,6 +144,6 @@ const courses = [
     </section>
 
     <Footer />
-    <RequiredB12FooterScripts />
+  
   </body>
 </html>

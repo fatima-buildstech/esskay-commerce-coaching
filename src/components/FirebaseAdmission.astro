@@ -1,0 +1,51 @@
+---
+---
+
+<script>
+  import { db } from "../lib/firebase";
+  import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+
+  const form = document.getElementById("admission-form");
+
+  if (form) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const submitButton = form.querySelector(
+        'button[type="submit"]'
+      );
+
+      if (submitButton) {
+        submitButton.disabled = true;
+      }
+
+      try {
+        const formData = new FormData(form);
+
+        const admissionData = Object.fromEntries(formData.entries());
+
+        await addDoc(collection(db, "admissions"), {
+          ...admissionData,
+          status: "pending",
+          createdAt: serverTimestamp(),
+        });
+
+        alert("Application submitted successfully!");
+
+        form.reset();
+
+      } catch (error) {
+        console.error("Firestore submission error:", error);
+
+        alert(
+          "We couldn't submit your application. Please try again."
+        );
+
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+        }
+      }
+    });
+  }
+</script>

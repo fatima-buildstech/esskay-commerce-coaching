@@ -1,22 +1,14 @@
 import type { APIRoute } from 'astro'
-import b12Context from '../b12Context.json'
 
-const stagingRobotsTxt = `\
-User-agent: *
-Disallow: /
-`
+export const GET: APIRoute = ({ site }) => {
+  const sitemapURL = site
+    ? new URL('sitemap-index.xml', site)
+    : new URL('sitemap-index.xml', 'http://localhost:4321')
 
-const productionRobotsTxt = `\
-User-agent: *
-Disallow: /dist/
-`
-
-const getRobotsTxt = (sitemapURL: URL) => `${b12Context.is_preview ? stagingRobotsTxt : productionRobotsTxt
-  }
+  const robotsTxt = `User-agent: *
+Allow: /
 Sitemap: ${sitemapURL.href}
 `
 
-export const GET: APIRoute = ({ site }) => {
-  const sitemapURL = new URL('sitemap-index.xml', site)
-  return new Response(getRobotsTxt(sitemapURL))
+  return new Response(robotsTxt)
 }

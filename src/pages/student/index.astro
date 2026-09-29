@@ -1,0 +1,772 @@
+---
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SEOHead from '../../components/SEOHead.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Student Dashboard - Esskay Commerce Coaching</title>
+    <meta
+      name="description"
+      content="Student dashboard for Esskay Commerce Coaching."
+    />
+    <SEOHead />
+  </head>
+
+  <body class="bg-background text-foreground">
+
+    <Header currentPage="Student Portal" />
+
+    <!-- Student Welcome -->
+    <section class="student-hero">
+      <div class="student-container">
+        <div>
+          <p class="portal-label">STUDENT PORTAL</p>
+
+          <h1>Welcome, Priya Sharma</h1>
+
+          <p class="student-meta">
+            Student ID: <strong>ESK-11-001</strong>
+            <span>•</span>
+            <strong>12th Commerce</strong>
+          </p>
+        </div>
+
+        <a href="/student/profile" class="profile-button">
+          View Profile
+        </a>
+      </div>
+    </section>
+
+
+    <!-- Dashboard -->
+    <main class="student-main">
+
+      <!-- Overview -->
+      <section class="dashboard-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h2>Your Dashboard</h2>
+          </div>
+
+          <p class="section-description">
+            A quick look at your academic activity.
+          </p>
+        </div>
+
+
+        <!-- Stats -->
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <div class="stat-icon">✓</div>
+            <div>
+              <p>Attendance</p>
+              <strong>92%</strong>
+              <span>Good standing</span>
+            </div>
+          </article>
+
+
+          <article class="stat-card">
+            <div class="stat-icon">₹</div>
+            <div>
+              <p>Fee Status</p>
+              <strong class="status-paid">Paid</strong>
+              <span>Current month</span>
+            </div>
+          </article>
+
+
+          <article class="stat-card">
+            <div class="stat-icon">T</div>
+            <div>
+              <p>Next Test</p>
+              <strong>18 Aug</strong>
+              <span>Accountancy</span>
+            </div>
+          </article>
+
+
+          <article class="stat-card">
+            <div class="stat-icon">↗</div>
+            <div>
+              <p>Performance</p>
+              <strong>88%</strong>
+              <span>Overall average</span>
+            </div>
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- Main Dashboard Grid -->
+      <section class="dashboard-grid">
+
+        <!-- Next Class -->
+        <article class="dashboard-card next-class-card">
+
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">UP NEXT</p>
+              <h2>Next Class</h2>
+            </div>
+
+            <span class="live-dot">Today</span>
+          </div>
+
+          <div class="next-class-content">
+
+            <div class="subject-badge">
+              A
+            </div>
+
+            <div>
+              <h3>Accountancy</h3>
+
+              <p class="class-time">
+                10:00 AM – 11:30 AM
+              </p>
+
+              <p class="class-info">
+                Today's class • 12th Commerce
+              </p>
+            </div>
+
+          </div>
+
+          <a href="/student/timetable" class="card-link">
+            View full timetable →
+          </a>
+
+        </article>
+
+
+        <!-- Upcoming Test -->
+        <article class="dashboard-card">
+
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">UPCOMING</p>
+              <h2>Next Test</h2>
+            </div>
+
+            <span class="date-badge">18 AUG</span>
+          </div>
+
+          <div class="test-content">
+            <h3>Accountancy</h3>
+
+            <p>
+              Subject test scheduled for
+              <strong>10:00 AM</strong>
+            </p>
+          </div>
+
+          <a href="/student/tests" class="card-link">
+            View upcoming tests →
+          </a>
+
+        </article>
+
+
+        <!-- Latest Notice -->
+        <article class="dashboard-card notice-card">
+
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">LATEST UPDATE</p>
+              <h2>Important Notice</h2>
+            </div>
+
+            <span class="notice-icon">!</span>
+          </div>
+
+          <div class="notice-content">
+            <h3>Bring your Accountancy textbook</h3>
+
+            <p>
+              Students are requested to bring their Accountancy
+              textbook for the next class.
+            </p>
+
+            <span>Posted recently</span>
+          </div>
+
+          <a href="/student/notices" class="card-link">
+            View all notices →
+          </a>
+
+        </article>
+
+
+        <!-- Quick Access -->
+        <article class="dashboard-card quick-access-card">
+
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">QUICK ACCESS</p>
+              <h2>Student Portal</h2>
+            </div>
+          </div>
+
+          <div class="quick-links">
+
+            <a href="/student/timetable">
+              <span>📅</span>
+              <div>
+                <strong>Timetable</strong>
+                <small>View your classes</small>
+              </div>
+              <b>→</b>
+            </a>
+
+            <a href="/student/materials">
+              <span>📚</span>
+              <div>
+                <strong>Study Materials</strong>
+                <small>Notes & resources</small>
+              </div>
+              <b>→</b>
+            </a>
+
+            <a href="/student/performance">
+              <span>📈</span>
+              <div>
+                <strong>Performance</strong>
+                <small>Track your progress</small>
+              </div>
+              <b>→</b>
+            </a>
+
+            <a href="/student/tests">
+              <span>📝</span>
+              <div>
+                <strong>Upcoming Tests</strong>
+                <small>Check test schedule</small>
+              </div>
+              <b>→</b>
+            </a>
+
+          </div>
+
+        </article>
+
+      </section>
+
+    </main>
+
+
+    <Footer />
+
+  </body>
+</html>
+
+
+<style>
+
+  /* ================================
+     STUDENT PORTAL
+  ================================= */
+
+  :global(body) {
+    margin: 0;
+  }
+
+  .student-container {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+
+  /* ================================
+     HERO
+  ================================= */
+
+  .student-hero {
+    background: linear-gradient(
+      135deg,
+      #0A1931,
+      #1A3D63
+    );
+
+    color: white;
+    padding: 48px 0;
+  }
+
+  .student-hero .student-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .portal-label,
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin: 0 0 8px;
+    opacity: 0.7;
+  }
+
+  .student-hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+  }
+
+  .student-meta {
+    margin: 12px 0 0;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .student-meta span {
+    margin: 0 8px;
+  }
+
+  .profile-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: white;
+    color: #0A1931;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.2s ease;
+  }
+
+  .profile-button:hover {
+    transform: translateY(-2px);
+  }
+
+
+  /* ================================
+     MAIN
+  ================================= */
+
+  .student-main {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 48px 0 70px;
+  }
+
+  .dashboard-section {
+    margin-bottom: 42px;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    font-size: 1.7rem;
+    color: #0A1931;
+  }
+
+  .section-description {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.9rem;
+  }
+
+  .eyebrow {
+    color: #4A7FA7;
+  }
+
+
+  /* ================================
+     STAT CARDS
+  ================================= */
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    border: 1px solid #e5eaf0;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 5px 20px rgba(10,25,49,0.05);
+  }
+
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eaf3f9;
+    color: #1A3D63;
+    font-weight: 800;
+  }
+
+  .stat-card p {
+    margin: 0 0 4px;
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  .stat-card strong {
+    display: block;
+    color: #0A1931;
+    font-size: 1.55rem;
+    line-height: 1.2;
+  }
+
+  .stat-card span {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.72rem;
+    color: #94a3b8;
+  }
+
+  .status-paid {
+    color: #15803d !important;
+  }
+
+
+  /* ================================
+     DASHBOARD GRID
+  ================================= */
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .dashboard-card {
+    background: white;
+    border: 1px solid #e5eaf0;
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 5px 20px rgba(10,25,49,0.05);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .card-header h2 {
+    margin: 0;
+    color: #0A1931;
+    font-size: 1.25rem;
+  }
+
+
+  /* ================================
+     NEXT CLASS
+  ================================= */
+
+  .next-class-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    background: #f6fafd;
+    border-radius: 14px;
+  }
+
+  .subject-badge {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1A3D63;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  .next-class-content h3,
+  .test-content h3,
+  .notice-content h3 {
+    margin: 0;
+    color: #0A1931;
+  }
+
+  .class-time {
+    margin: 5px 0;
+    font-weight: 700;
+    color: #1A3D63;
+  }
+
+  .class-info {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.82rem;
+  }
+
+  .live-dot,
+  .date-badge {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #eaf3f9;
+    color: #1A3D63;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+
+  /* ================================
+     TEST
+  ================================= */
+
+  .test-content {
+    padding: 18px;
+    background: #f6fafd;
+    border-radius: 14px;
+  }
+
+  .test-content p {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+
+  /* ================================
+     NOTICE
+  ================================= */
+
+  .notice-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff4d6;
+    color: #9a6700;
+    font-weight: 800;
+  }
+
+  .notice-content {
+    padding: 18px;
+    background: #fffaf0;
+    border-radius: 14px;
+  }
+
+  .notice-content p {
+    margin: 8px 0;
+    color: #64748b;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .notice-content span {
+    font-size: 0.72rem;
+    color: #94a3b8;
+  }
+
+
+  /* ================================
+     QUICK ACCESS
+  ================================= */
+
+  .quick-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .quick-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #0A1931;
+    transition: 0.2s ease;
+  }
+
+  .quick-links a:hover {
+    border-color: #4A7FA7;
+    background: #f6fafd;
+  }
+
+  .quick-links a > span {
+    font-size: 1.2rem;
+  }
+
+  .quick-links div {
+    flex: 1;
+  }
+
+  .quick-links strong {
+    display: block;
+    font-size: 0.82rem;
+  }
+
+  .quick-links small {
+    display: block;
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 0.68rem;
+  }
+
+  .quick-links b {
+    color: #4A7FA7;
+  }
+
+
+  /* ================================
+     CARD LINKS
+  ================================= */
+
+  .card-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #1A3D63;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+
+  /* ================================
+     TABLET
+  ================================= */
+
+  @media (max-width: 900px) {
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+      grid-template-columns: 1fr;
+    }
+
+  }
+
+
+  /* ================================
+     MOBILE
+  ================================= */
+
+  @media (max-width: 640px) {
+
+    .student-container,
+    .student-main {
+      width: min(100% - 28px, 1180px);
+    }
+
+    .student-hero {
+      padding: 32px 0;
+    }
+
+    .student-hero .student-container {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .student-hero h1 {
+      font-size: 1.8rem;
+    }
+
+    .student-meta {
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+
+    .profile-button {
+      width: 100%;
+    }
+
+    .student-main {
+      padding: 32px 0 50px;
+    }
+
+    .section-heading {
+      display: block;
+    }
+
+    .section-heading h2 {
+      font-size: 1.45rem;
+    }
+
+    .section-description {
+      margin-top: 5px;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-card {
+      padding: 16px;
+      gap: 10px;
+      border-radius: 14px;
+    }
+
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+    }
+
+    .stat-card strong {
+      font-size: 1.15rem;
+    }
+
+    .stat-card p {
+      font-size: 0.7rem;
+    }
+
+    .stat-card span {
+      font-size: 0.62rem;
+    }
+
+    .dashboard-card {
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .quick-links {
+      grid-template-columns: 1fr;
+    }
+
+  }
+
+</style>

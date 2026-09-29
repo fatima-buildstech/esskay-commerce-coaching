@@ -1,0 +1,924 @@
+---
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SEOHead from '../../components/SEOHead.astro';
+
+const notices = [
+  {
+    title: 'Bring Your Accountancy Textbook',
+    category: 'Accountancy',
+    date: '08 Aug 2026',
+    priority: 'Important',
+    content:
+      'Students are requested to bring their Accountancy textbook and notebook to the next class.'
+  },
+  {
+    title: 'Independence Day Holiday',
+    category: 'General',
+    date: '07 Aug 2026',
+    priority: 'Important',
+    content:
+      'The coaching centre will remain closed on 15 August on account of Independence Day.'
+  },
+  {
+    title: 'Mathematics Test Reminder',
+    category: 'Mathematics',
+    date: '06 Aug 2026',
+    priority: 'Reminder',
+    content:
+      'The upcoming Mathematics test will cover the topics mentioned in the Tests section.'
+  },
+  {
+    title: 'Economics Study Material Added',
+    category: 'Economics',
+    date: '05 Aug 2026',
+    priority: 'Update',
+    content:
+      'New Economics study material has been uploaded to the Study Materials section.'
+  },
+  {
+    title: 'Regular Classes Continue',
+    category: 'General',
+    date: '04 Aug 2026',
+    priority: 'Update',
+    content:
+      'Regular coaching classes will continue according to the current timetable.'
+  }
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta name="generator" content={Astro.generator} />
+
+    <title>Notices - Esskay Student Portal</title>
+
+    <meta
+      name="description"
+      content="View important announcements and notices from Esskay Commerce Coaching."
+    />
+
+    <SEOHead />
+  </head>
+
+  <body class="bg-background text-foreground">
+
+    <Header currentPage="Student Portal" />
+
+    <!-- HERO -->
+    <section class="notices-hero">
+
+      <div class="notices-container">
+
+        <div class="notices-breadcrumb">
+          <a href="/student">Student Portal</a>
+          <span>›</span>
+          <span>Notices</span>
+        </div>
+
+        <div class="notices-hero-content">
+
+          <div>
+            <p class="notices-eyebrow">
+              STUDENT PORTAL
+            </p>
+
+            <h1>
+              Important Notices
+            </h1>
+
+            <p>
+              Stay updated with announcements and information from Esskay.
+            </p>
+          </div>
+
+          <div class="notices-student">
+
+            <span>
+              Priya Sharma
+            </span>
+
+            <small>
+              12th Commerce
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MAIN -->
+    <main class="notices-main">
+
+      <!-- PORTAL NAV -->
+      <nav class="notices-nav" aria-label="Student portal navigation">
+
+        <a href="/student">
+          <span>⌂</span>
+          Dashboard
+        </a>
+
+        <a href="/student/timetable">
+          <span>◫</span>
+          Timetable
+        </a>
+
+        <a href="/student/materials">
+          <span>▤</span>
+          Materials
+        </a>
+
+        <a href="/student/tests">
+          <span>✓</span>
+          Tests
+        </a>
+
+        <a href="/student/performance">
+          <span>↗</span>
+          Performance
+        </a>
+
+        <a href="/student/notices" class="active">
+          <span>!</span>
+          Notices
+        </a>
+
+        <a href="/student/profile">
+          <span>○</span>
+          Profile
+        </a>
+
+      </nav>
+
+
+      <!-- INTRO -->
+      <section class="notices-intro">
+
+        <div>
+
+          <p class="section-eyebrow">
+            ANNOUNCEMENTS
+          </p>
+
+          <h2>
+            Latest Notices
+          </h2>
+
+          <p>
+            Important information shared by your faculty and Esskay.
+          </p>
+
+        </div>
+
+        <div class="notice-count">
+
+          <strong>
+            {notices.length}
+          </strong>
+
+          <span>
+            Recent Notices
+          </span>
+
+        </div>
+
+      </section>
+
+
+      <!-- NOTICES -->
+      <section class="notices-list">
+
+        {notices.map((notice, index) => (
+
+          <article
+            class:list={[
+              'notice-card',
+              { 'notice-important': notice.priority === 'Important' }
+            ]}
+          >
+
+            <div class="notice-card-top">
+
+              <div class="notice-title-area">
+
+                <div class="notice-icon">
+                  !
+                </div>
+
+                <div>
+
+                  <h3>
+                    {notice.title}
+                  </h3>
+
+                  <div class="notice-meta">
+
+                    <span>
+                      {notice.category}
+                    </span>
+
+                    <span class="meta-dot">
+                      •
+                    </span>
+
+                    <span>
+                      {notice.date}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <span
+                class:list={[
+                  'priority-badge',
+                  notice.priority.toLowerCase()
+                ]}
+              >
+                {notice.priority}
+              </span>
+
+            </div>
+
+
+            <div class="notice-content">
+
+              <p>
+                {notice.content}
+              </p>
+
+            </div>
+
+          </article>
+
+        ))}
+
+      </section>
+
+
+      <!-- INFORMATION -->
+      <section class="notices-note">
+
+        <div class="note-icon">
+          i
+        </div>
+
+        <div>
+
+          <strong>
+            Keep checking this section
+          </strong>
+
+          <p>
+            New notices may be added by Esskay faculty or administration.
+            Important updates will appear here when published.
+          </p>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <Footer />
+
+  </body>
+</html>
+
+
+<style>
+
+  /* =====================================
+     CONTAINERS
+  ===================================== */
+
+  .notices-container,
+  .notices-main {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+
+  /* =====================================
+     HERO
+  ===================================== */
+
+  .notices-hero {
+    background:
+      linear-gradient(
+        135deg,
+        #0A1931,
+        #1A3D63
+      );
+
+    color: white;
+
+    padding: 34px 0 42px;
+  }
+
+  .notices-breadcrumb {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 28px;
+
+    color: rgba(255,255,255,0.65);
+
+    font-size: 0.78rem;
+  }
+
+  .notices-breadcrumb a {
+    color: white;
+
+    text-decoration: none;
+  }
+
+  .notices-hero-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 30px;
+  }
+
+  .notices-eyebrow {
+    margin: 0 0 8px;
+
+    color: rgba(255,255,255,0.65);
+
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    letter-spacing: 0.13em;
+  }
+
+  .notices-hero h1 {
+    margin: 0;
+
+    font-size: clamp(2rem, 4vw, 2.8rem);
+
+    line-height: 1.1;
+  }
+
+  .notices-hero-content > div:first-child > p:last-child {
+    max-width: 580px;
+
+    margin: 10px 0 0;
+
+    color: rgba(255,255,255,0.72);
+
+    line-height: 1.6;
+  }
+
+  .notices-student {
+    min-width: 150px;
+
+    padding: 13px 17px;
+
+    border: 1px solid rgba(255,255,255,0.18);
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.08);
+  }
+
+  .notices-student span {
+    display: block;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .notices-student small {
+    display: block;
+
+    margin-top: 3px;
+
+    color: rgba(255,255,255,0.6);
+  }
+
+
+  /* =====================================
+     MAIN
+  ===================================== */
+
+  .notices-main {
+    padding: 32px 0 65px;
+  }
+
+
+  /* =====================================
+     NAV
+  ===================================== */
+
+  .notices-nav {
+    display: flex;
+
+    gap: 8px;
+
+    margin-bottom: 38px;
+    padding: 8px;
+
+    overflow-x: auto;
+
+    background: white;
+
+    border: 1px solid #e5eaf0;
+
+    border-radius: 14px;
+
+    box-shadow:
+      0 5px 18px rgba(10,25,49,0.04);
+
+    scrollbar-width: thin;
+  }
+
+  .notices-nav a {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    flex-shrink: 0;
+
+    padding: 10px 14px;
+
+    border-radius: 9px;
+
+    color: #64748b;
+
+    font-size: 0.78rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition: 0.2s ease;
+  }
+
+  .notices-nav a:hover {
+    background: #f6fafd;
+
+    color: #1A3D63;
+  }
+
+  .notices-nav a.active {
+    background: #0A1931;
+
+    color: white;
+  }
+
+
+  /* =====================================
+     INTRO
+  ===================================== */
+
+  .notices-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-bottom: 24px;
+  }
+
+  .section-eyebrow {
+    margin: 0 0 7px;
+
+    color: #4A7FA7;
+
+    font-size: 0.68rem;
+    font-weight: 700;
+
+    letter-spacing: 0.13em;
+  }
+
+  .notices-intro h2 {
+    margin: 0;
+
+    color: #0A1931;
+
+    font-size: 1.65rem;
+  }
+
+  .notices-intro p:last-child {
+    margin: 7px 0 0;
+
+    color: #64748b;
+
+    font-size: 0.82rem;
+  }
+
+  .notice-count {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 14px;
+
+    border: 1px solid #dbe7ef;
+
+    border-radius: 10px;
+
+    background: #f6fafd;
+
+    white-space: nowrap;
+  }
+
+  .notice-count strong {
+    color: #0A1931;
+
+    font-size: 1.1rem;
+  }
+
+  .notice-count span {
+    color: #64748b;
+
+    font-size: 0.72rem;
+  }
+
+
+  /* =====================================
+     NOTICE LIST
+  ===================================== */
+
+  .notices-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+  .notice-card {
+    padding: 20px;
+
+    background: white;
+
+    border: 1px solid #e5eaf0;
+
+    border-radius: 15px;
+
+    box-shadow:
+      0 5px 20px rgba(10,25,49,0.04);
+
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .notice-card:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+      0 8px 24px rgba(10,25,49,0.07);
+  }
+
+  .notice-important {
+    border-left: 4px solid #4A7FA7;
+  }
+
+
+  /* =====================================
+     CARD TOP
+  ===================================== */
+
+  .notice-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+  }
+
+  .notice-title-area {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+  }
+
+  .notice-icon {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #f6fafd;
+
+    color: #1A3D63;
+
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  .notice-title-area h3 {
+    margin: 1px 0 0;
+
+    color: #0A1931;
+
+    font-size: 0.92rem;
+  }
+
+  .notice-meta {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 6px;
+
+    color: #94a3b8;
+
+    font-size: 0.67rem;
+  }
+
+  .notice-meta span:first-child {
+    color: #4A7FA7;
+
+    font-weight: 700;
+  }
+
+  .meta-dot {
+    color: #cbd5e1;
+  }
+
+
+  /* =====================================
+     PRIORITY
+  ===================================== */
+
+  .priority-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 9px;
+
+    border-radius: 20px;
+
+    font-size: 0.62rem;
+    font-weight: 700;
+
+    white-space: nowrap;
+  }
+
+  .priority-badge.important {
+    background: #fff3f1;
+
+    color: #a34a43;
+  }
+
+  .priority-badge.reminder {
+    background: #fff8e8;
+
+    color: #97701c;
+  }
+
+  .priority-badge.update {
+    background: #edf7f1;
+
+    color: #367052;
+  }
+
+
+  /* =====================================
+     CONTENT
+  ===================================== */
+
+  .notice-content {
+    margin:
+
+      16px 0 0 47px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid #edf1f5;
+  }
+
+  .notice-content p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 0.78rem;
+
+    line-height: 1.7;
+  }
+
+
+  /* =====================================
+     NOTE
+  ===================================== */
+
+  .notices-note {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    margin-top: 20px;
+
+    padding: 18px;
+
+    border: 1px solid #dbe7ef;
+
+    border-radius: 14px;
+
+    background: #f6fafd;
+  }
+
+  .note-icon {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #1A3D63;
+
+    color: white;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .notices-note strong {
+    display: block;
+
+    color: #0A1931;
+
+    font-size: 0.82rem;
+  }
+
+  .notices-note p {
+    margin: 4px 0 0;
+
+    color: #64748b;
+
+    font-size: 0.76rem;
+
+    line-height: 1.6;
+  }
+
+
+  /* =====================================
+     MOBILE
+  ===================================== */
+
+  @media (max-width: 640px) {
+
+    .notices-container,
+    .notices-main {
+      width: calc(100% - 28px);
+    }
+
+    .notices-hero {
+      padding: 27px 0 32px;
+    }
+
+    .notices-breadcrumb {
+      margin-bottom: 22px;
+    }
+
+    .notices-hero-content {
+      flex-direction: column;
+      align-items: flex-start;
+
+      gap: 18px;
+    }
+
+    .notices-hero h1 {
+      font-size: 1.9rem;
+    }
+
+    .notices-hero-content > div:first-child > p:last-child {
+      font-size: 0.82rem;
+    }
+
+    .notices-student {
+      width: 100%;
+
+      box-sizing: border-box;
+    }
+
+    .notices-main {
+      padding: 24px 0 50px;
+    }
+
+    .notices-nav {
+      margin-bottom: 28px;
+
+      border-radius: 12px;
+    }
+
+    .notices-nav a {
+      padding: 9px 12px;
+
+      font-size: 0.72rem;
+    }
+
+
+    /* INTRO */
+
+    .notices-intro {
+      display: block;
+    }
+
+    .notices-intro h2 {
+      font-size: 1.45rem;
+    }
+
+    .notice-count {
+      display: inline-flex;
+
+      margin-top: 12px;
+    }
+
+
+    /* CARDS */
+
+    .notice-card {
+      padding: 16px;
+    }
+
+    .notice-card-top {
+      gap: 12px;
+    }
+
+    .notice-title-area {
+      gap: 10px;
+    }
+
+    .notice-icon {
+      width: 31px;
+      height: 31px;
+
+      border-radius: 8px;
+    }
+
+    .notice-title-area h3 {
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .notice-meta {
+      flex-wrap: wrap;
+
+      font-size: 0.62rem;
+    }
+
+    .priority-badge {
+      padding: 5px 7px;
+
+      font-size: 0.58rem;
+    }
+
+    .notice-content {
+      margin-left: 41px;
+
+      margin-top: 13px;
+
+      padding-top: 12px;
+    }
+
+    .notice-content p {
+      font-size: 0.74rem;
+    }
+
+    .notices-note {
+      padding: 15px;
+    }
+
+  }
+
+</style>

@@ -1,16 +1,22 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB2US4fFDDMc6hJfApLdGlhdU5QJ3gzEd4",
-  authDomain: "esskay-commerce-coaching.firebaseapp.com",
-  projectId: "esskay-commerce-coaching",
-  storageBucket: "esskay-commerce-coaching.firebasestorage.app",
-  messagingSenderId: "36024517996",
-  appId: "1:36024517996:web:7b6755ee55e74cd5a8df49",
+  apiKey: "AIzaSyBQDfKC2ErcU8qLS7bUyxkGlATPovHsyDc",
+  authDomain: "esskay-commerce-coaching-d8598.firebaseapp.com",
+  projectId: "esskay-commerce-coaching-d8598",
+  storageBucket: "esskay-commerce-coaching-d8598.firebasestorage.app",
+  messagingSenderId: "353335903468",
+  appId: "1:353335903468:web:b45e24b93928be2f1bd1c9"
 };
 
 const app = initializeApp(firebaseConfig);
 
+// Firebase Authentication
+export const auth = getAuth(app);
+
+// Cloud Firestore Database
 export const db = getFirestore(app);
+
 export default app;

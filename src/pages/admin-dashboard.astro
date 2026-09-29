@@ -2,8 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import RequiredB12HeadScripts from '../components/RequiredB12HeadScripts.astro'
-import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.astro'
+import SEOHead from '../components/SEOHead.astro'
 ---
 
 <html lang="en">
@@ -14,7 +13,7 @@ import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.ast
     <meta name="generator" content={Astro.generator} />
     <title>Admin Dashboard - Esskay Commerce Coaching</title>
     <meta name="description" content="Administrative dashboard for institute management." />
-    <RequiredB12HeadScripts />
+    <SEOHead />
   </head>
 
   <body class="bg-background text-foreground">
@@ -244,6 +243,6 @@ import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.ast
     </section>
 
     <Footer />
-    <RequiredB12FooterScripts />
+  
   </body>
 </html>

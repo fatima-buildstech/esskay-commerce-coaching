@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import FirebaseAdmission from '../components/FirebaseAdmission.astro';
 ---
 
 <html lang="en">
@@ -47,7 +48,7 @@ import Footer from '../components/Footer.astro';
         </div>
 
         {/* Admission Form */}
-        <form id="admission-form" class="bg-white rounded-xl p-8 shadow-sm">
+        <form id="admission-form" data-firebase-form class="bg-white rounded-xl p-8 shadow-sm">
           {/* Step 1: Student Details */}
           <fieldset data-step="0" class="space-y-6 step-fieldset">
             <h2 class="text-2xl font-bold mb-6">Student Details</h2>
@@ -321,8 +322,9 @@ if (key === "selected_subjects") {
 
       // Initial UI update
       updateUI();
-      
+
     </script>
+       <FirebaseAdmission />
 
   </body>
 </html>

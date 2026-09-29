@@ -1,0 +1,471 @@
+---
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SEOHead from '../../components/SEOHead.astro'
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>Tests - Faculty Portal | Esskay Commerce Coaching</title>
+
+    <meta
+      name="description"
+      content="Manage subject tests for Esskay Commerce Coaching students."
+    />
+
+    <SEOHead />
+  </head>
+
+  <body class="bg-background text-foreground overflow-x-hidden">
+
+    <Header currentPage="Faculty Portal" />
+
+    <!-- =========================
+         PAGE HEADER
+    ========================== -->
+
+    <section class="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-7 sm:py-8">
+
+      <div class="container mx-auto px-4">
+
+        <p class="text-sm font-medium text-primary-foreground/75 mb-2">
+          Faculty Portal
+        </p>
+
+        <h1 class="text-3xl sm:text-4xl font-bold mb-2">
+          Tests
+        </h1>
+
+        <p class="text-sm sm:text-base text-primary-foreground/90">
+          Book Keeping &amp; Accountancy
+          <span class="mx-1">•</span>
+          Test Management
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         QUICK ACCESS
+    ========================== -->
+
+    <nav class="bg-white border-b border-border shadow-sm">
+
+      <div class="container mx-auto px-4">
+
+        <div class="flex gap-2 overflow-x-auto py-3 scrollbar-hide">
+
+          <a
+            href="/faculty"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Dashboard
+          </a>
+
+          <a
+            href="/faculty/classes"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Classes
+          </a>
+
+          <a
+            href="/faculty/materials"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Materials
+          </a>
+
+          <a
+            href="/faculty/tests"
+            class="shrink-0 px-4 py-2 rounded-lg bg-accent text-accent-foreground font-semibold text-sm"
+          >
+            Tests
+          </a>
+
+          <a
+            href="/faculty/notices"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Notices
+          </a>
+
+          <a
+            href="/faculty/profile"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Profile
+          </a>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="py-8 sm:py-10 bg-background">
+
+      <div class="container mx-auto px-4">
+
+
+        <!-- INTRO -->
+
+        <div class="mb-7">
+
+          <p class="text-sm font-medium text-accent">
+            Subject Assessments
+          </p>
+
+          <h2 class="text-2xl sm:text-3xl font-bold">
+            Manage Tests
+          </h2>
+
+          <p class="text-sm text-foreground/60 mt-2 max-w-2xl">
+            Create and manage tests for your assigned subject and students.
+          </p>
+
+        </div>
+
+
+        <!-- =========================
+             CREATE TEST
+        ========================== -->
+
+        <section class="bg-white rounded-xl p-5 sm:p-6 shadow-sm mb-8">
+
+          <div class="flex items-start gap-3 mb-5">
+
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-xl shrink-0">
+              +
+            </div>
+
+            <div>
+
+              <h3 class="text-xl font-bold">
+                Create New Test
+              </h3>
+
+              <p class="text-sm text-foreground/60 mt-1">
+                Add the basic details for an upcoming subject test.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="grid sm:grid-cols-2 gap-4">
+
+
+            <!-- TEST NAME -->
+
+            <div class="sm:col-span-2">
+
+              <label class="block text-sm font-semibold mb-2">
+                Test Name
+              </label>
+
+              <input
+                type="text"
+                placeholder="e.g. Partnership Accounts Test"
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              />
+
+            </div>
+
+
+            <!-- CLASS -->
+
+            <div>
+
+              <label class="block text-sm font-semibold mb-2">
+                Class
+              </label>
+
+              <select
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              >
+                <option>11th Commerce</option>
+                <option>12th Commerce</option>
+              </select>
+
+            </div>
+
+
+            <!-- TOTAL MARKS -->
+
+            <div>
+
+              <label class="block text-sm font-semibold mb-2">
+                Total Marks
+              </label>
+
+              <input
+                type="number"
+                placeholder="e.g. 50"
+                min="1"
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              />
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div>
+
+              <label class="block text-sm font-semibold mb-2">
+                Test Date
+              </label>
+
+              <input
+                type="date"
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              />
+
+            </div>
+
+
+            <!-- TIME -->
+
+            <div>
+
+              <label class="block text-sm font-semibold mb-2">
+                Test Time
+              </label>
+
+              <input
+                type="time"
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              />
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="sm:col-span-2">
+
+              <label class="block text-sm font-semibold mb-2">
+                Short Description
+              </label>
+
+              <textarea
+                rows="3"
+                placeholder="Optional information about the test..."
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background resize-none focus:outline-none focus:ring-2 focus:ring-accent/30"
+              ></textarea>
+
+            </div>
+
+          </div>
+
+
+          <div class="flex justify-end mt-5">
+
+            <button
+              onclick="alert('Test creation will be connected to Firebase later.')"
+              class="w-full sm:w-auto px-6 py-3 bg-accent text-accent-foreground font-semibold rounded-lg hover:shadow-lg transition"
+            >
+              Create Test
+            </button>
+
+          </div>
+
+        </section>
+
+
+        <!-- =========================
+             UPCOMING TESTS
+        ========================== -->
+
+        <section class="bg-white rounded-xl p-5 sm:p-6 shadow-sm">
+
+          <div class="flex items-center justify-between gap-3 mb-5">
+
+            <div>
+
+              <p class="text-sm font-medium text-accent">
+                Scheduled Assessments
+              </p>
+
+              <h3 class="text-xl sm:text-2xl font-bold">
+                Upcoming Tests
+              </h3>
+
+            </div>
+
+            <span class="hidden sm:block text-sm text-foreground/55">
+              3 tests
+            </span>
+
+          </div>
+
+
+          <div class="space-y-3">
+
+
+            <!-- TEST 1 -->
+
+            <div class="border border-border rounded-xl p-4 hover:bg-accent/5 transition">
+
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                <div class="min-w-0">
+
+                  <div class="flex flex-wrap items-center gap-2">
+
+                    <p class="font-semibold">
+                      Partnership Accounts Test
+                    </p>
+
+                    <span class="text-xs font-semibold bg-accent/10 text-accent px-2.5 py-1 rounded-full">
+                      12th Commerce
+                    </span>
+
+                  </div>
+
+                  <p class="text-xs text-foreground/55 mt-2">
+                    Aug 18, 2026
+                    <span class="mx-1">•</span>
+                    10:00 AM
+                    <span class="mx-1">•</span>
+                    50 Marks
+                  </p>
+
+                </div>
+
+                <button
+                  onclick="alert('Test management will be connected to Firebase later.')"
+                  class="w-full sm:w-auto px-4 py-2 border border-red-200 text-red-500 rounded-lg text-xs font-semibold hover:bg-red-50 transition"
+                >
+                  Remove
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- TEST 2 -->
+
+            <div class="border border-border rounded-xl p-4 hover:bg-accent/5 transition">
+
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                <div class="min-w-0">
+
+                  <div class="flex flex-wrap items-center gap-2">
+
+                    <p class="font-semibold">
+                      Depreciation Methods Test
+                    </p>
+
+                    <span class="text-xs font-semibold bg-accent/10 text-accent px-2.5 py-1 rounded-full">
+                      11th Commerce
+                    </span>
+
+                  </div>
+
+                  <p class="text-xs text-foreground/55 mt-2">
+                    Aug 20, 2026
+                    <span class="mx-1">•</span>
+                    12:00 PM
+                    <span class="mx-1">•</span>
+                    40 Marks
+                  </p>
+
+                </div>
+
+                <button
+                  onclick="alert('Test management will be connected to Firebase later.')"
+                  class="w-full sm:w-auto px-4 py-2 border border-red-200 text-red-500 rounded-lg text-xs font-semibold hover:bg-red-50 transition"
+                >
+                  Remove
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- TEST 3 -->
+
+            <div class="border border-border rounded-xl p-4 hover:bg-accent/5 transition">
+
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                <div class="min-w-0">
+
+                  <div class="flex flex-wrap items-center gap-2">
+
+                    <p class="font-semibold">
+                      Final Accounts Revision Test
+                    </p>
+
+                    <span class="text-xs font-semibold bg-accent/10 text-accent px-2.5 py-1 rounded-full">
+                      12th Commerce
+                    </span>
+
+                  </div>
+
+                  <p class="text-xs text-foreground/55 mt-2">
+                    Aug 25, 2026
+                    <span class="mx-1">•</span>
+                    10:00 AM
+                    <span class="mx-1">•</span>
+                    50 Marks
+                  </p>
+
+                </div>
+
+                <button
+                  onclick="alert('Test management will be connected to Firebase later.')"
+                  class="w-full sm:w-auto px-4 py-2 border border-red-200 text-red-500 rounded-lg text-xs font-semibold hover:bg-red-50 transition"
+                >
+                  Remove
+                </button>
+
+              </div>
+
+            </div>
+
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+
+    <Footer />
+
+
+    <style>
+      .scrollbar-hide {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+
+  </body>
+</html>

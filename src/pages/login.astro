@@ -2,8 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import RequiredB12HeadScripts from '../components/RequiredB12HeadScripts.astro'
-import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.astro'
+import SEOHead from '../components/SEOHead.astro';
 ---
 
 <html lang="en">
@@ -12,123 +11,1060 @@ import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.ast
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+
     <title>Login - Esskay Commerce Coaching</title>
-    <meta name="description" content="Student, Admin, and Faculty login portal." />
-    <RequiredB12HeadScripts />
+
+    <meta
+      name="description"
+      content="Student, Faculty, Admin, and System Owner login portal."
+    />
+
+    <SEOHead />
   </head>
 
   <body class="bg-background text-foreground">
-    <Header currentPage="Student Portal" />
+
+    <Header currentPage="Login" />
 
     <main class="flex-1 py-16">
+
       <div class="container mx-auto px-4">
-        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {/* Student Login */}
-          <div class="bg-white rounded-xl p-8 shadow-sm border-2 border-accent">
-            <div class="text-center mb-6">
-              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C6.228 6.253 2 10.541 2 15.75c0 5.209 4.228 9.497 10 9.497s10-4.288 10-9.497c0-5.209-4.228-9.497-10-9.497z"></path>
-                </svg>
-              </div>
-              <h2 class="text-2xl font-bold text-foreground">Student Login</h2>
-              <p class="text-sm text-foreground/60 mt-2">Access your dashboard</p>
-            </div>
-            <form class="space-y-4">
-              <div>
-                <label class="block text-sm font-semibold mb-2">Student ID / Email</label>
-                <input type="text" placeholder="Your Student ID or Email" class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" required />
-              </div>
-              <div>
-                <label class="block text-sm font-semibold mb-2">Password</label>
-                <input type="password" placeholder="Your Password" class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" required />
-              </div>
-              <div class="flex items-center">
-                <input type="checkbox" id="remember-student" class="w-4 h-4 accent-accent" />
-                <label for="remember-student" class="ml-2 text-sm text-foreground/70">Remember me</label>
-              </div>
-              <button type="submit" class="w-full px-6 py-3 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg transition">
-                Login
-              </button>
-              <a href="/" class="block text-center text-accent text-sm hover:underline">
-                Forgot Password?
-              </a>
-            </form>
-            <p class="text-center text-sm text-foreground/70 mt-6">
-              New student? <a href="/admissions" class="text-accent font-semibold hover:underline">Apply Now</a>
-            </p>
-          </div>
 
-          {/* Admin Login */}
-          <div class="bg-white rounded-xl p-8 shadow-sm border border-border">
-            <div class="text-center mb-6">
-              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
-                </svg>
-              </div>
-              <h2 class="text-2xl font-bold text-foreground">Admin Login</h2>
-              <p class="text-sm text-foreground/60 mt-2">Manage institute</p>
-            </div>
-            <form class="space-y-4">
-              <div>
-                <label class="block text-sm font-semibold mb-2">Admin ID / Email</label>
-                <input type="text" placeholder="Your Admin ID or Email" class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" required />
-              </div>
-              <div>
-                <label class="block text-sm font-semibold mb-2">Password</label>
-                <input type="password" placeholder="Your Password" class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" required />
-              </div>
-              <div class="flex items-center">
-                <input type="checkbox" id="remember-admin" class="w-4 h-4 accent-accent" />
-                <label for="remember-admin" class="ml-2 text-sm text-foreground/70">Remember me</label>
-              </div>
-              <button type="submit" class="w-full px-6 py-3 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg transition">
-                Login
-              </button>
-              <a href="/" class="block text-center text-accent text-sm hover:underline">
-                Forgot Password?
-              </a>
-            </form>
-          </div>
+        <!-- PAGE HEADER -->
+        <div class="text-center mb-12">
 
-          {/* Faculty Login */}
-          <div class="bg-white rounded-xl p-8 shadow-sm border border-border">
-            <div class="text-center mb-6">
-              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-              </div>
-              <h2 class="text-2xl font-bold text-foreground">Faculty Login</h2>
-              <p class="text-sm text-foreground/60 mt-2">Manage classes</p>
-            </div>
-            <form class="space-y-4">
-              <div>
-                <label class="block text-sm font-semibold mb-2">Faculty ID / Email</label>
-                <input type="text" placeholder="Your Faculty ID or Email" class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" required />
-              </div>
-              <div>
-                <label class="block text-sm font-semibold mb-2">Password</label>
-                <input type="password" placeholder="Your Password" class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent" required />
-              </div>
-              <div class="flex items-center">
-                <input type="checkbox" id="remember-faculty" class="w-4 h-4 accent-accent" />
-                <label for="remember-faculty" class="ml-2 text-sm text-foreground/70">Remember me</label>
-              </div>
-              <button type="submit" class="w-full px-6 py-3 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg transition">
-                Login
-              </button>
-              <a href="/" class="block text-center text-accent text-sm hover:underline">
-                Forgot Password?
-              </a>
-            </form>
-          </div>
+          <h1 class="text-4xl font-bold text-foreground">
+            Esskay Login Portal
+          </h1>
+
+          <p class="text-foreground/60 mt-3">
+            Choose your account type to continue
+          </p>
+
         </div>
+
+
+        <!-- LOGIN CARDS -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+
+
+          <!-- ================= STUDENT LOGIN ================= -->
+
+          <div class="bg-white rounded-xl p-7 shadow-sm border-2 border-accent">
+
+            <div class="text-center mb-6">
+
+              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+
+                <svg
+                  class="w-6 h-6 text-accent"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 6.253v13m0-13C6.228 6.253 2 10.541 2 15.75c0 5.209 4.228 9.497 10 9.497s10-4.288 10-9.497c0-5.209-4.228-9.497-10-9.497z"
+                  ></path>
+                </svg>
+
+              </div>
+
+              <h2 class="text-2xl font-bold">
+                Student Login
+              </h2>
+
+              <p class="text-sm text-foreground/60 mt-2">
+                Access your dashboard
+              </p>
+
+            </div>
+
+
+            <form id="student-login-form" class="space-y-4">
+
+              <div>
+
+                <label
+                  for="student-email"
+                  class="block text-sm font-semibold mb-2"
+                >
+                  Email
+                </label>
+
+                <input
+                  id="student-email"
+                  type="email"
+                  placeholder="Your Email"
+                  class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+                  required
+                />
+
+              </div>
+
+
+              <div>
+
+                <label
+                  for="student-password"
+                  class="block text-sm font-semibold mb-2"
+                >
+                  Password
+                </label>
+
+                <input
+                  id="student-password"
+                  type="password"
+                  placeholder="Your Password"
+                  class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+                  required
+                />
+
+              </div>
+
+
+              <div class="flex items-center">
+
+                <input
+                  type="checkbox"
+                  id="remember-student"
+                  class="w-4 h-4 accent-accent"
+                />
+
+                <label
+                  for="remember-student"
+                  class="ml-2 text-sm text-foreground/70"
+                >
+                  Remember me
+                </label>
+
+              </div>
+
+
+              <button
+                type="submit"
+                class="w-full px-6 py-3 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg transition"
+              >
+                Login
+              </button>
+
+
+              <button
+                type="button"
+                id="student-forgot-password"
+                class="w-full text-center text-accent text-sm hover:underline"
+              >
+                Forgot Password?
+              </button>
+
+            </form>
+
+
+            <p class="text-center text-sm text-foreground/70 mt-6">
+
+              New student?
+
+              <a
+                href="/admissions"
+                class="text-accent font-semibold hover:underline"
+              >
+                Apply Now
+              </a>
+
+            </p>
+
+          </div>
+
+
+
+          <!-- ================= FACULTY LOGIN ================= -->
+
+          <div class="bg-white rounded-xl p-7 shadow-sm border border-border">
+
+            <div class="text-center mb-6">
+
+              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+
+                <svg
+                  class="w-6 h-6 text-accent"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"
+                  ></path>
+                </svg>
+
+              </div>
+
+              <h2 class="text-2xl font-bold">
+                Faculty Login
+              </h2>
+
+              <p class="text-sm text-foreground/60 mt-2">
+                Access your teaching portal
+              </p>
+
+            </div>
+
+
+            <form id="faculty-login-form" class="space-y-4">
+
+              <div>
+
+                <label
+                  for="faculty-email"
+                  class="block text-sm font-semibold mb-2"
+                >
+                  Email
+                </label>
+
+                <input
+                  id="faculty-email"
+                  type="email"
+                  placeholder="Your Email"
+                  class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+                  required
+                />
+
+              </div>
+
+
+              <div>
+
+                <label
+                  for="faculty-password"
+                  class="block text-sm font-semibold mb-2"
+                >
+                  Password
+                </label>
+
+                <input
+                  id="faculty-password"
+                  type="password"
+                  placeholder="Your Password"
+                  class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+                  required
+                />
+
+              </div>
+
+
+              <div class="flex items-center">
+
+                <input
+                  type="checkbox"
+                  id="remember-faculty"
+                  class="w-4 h-4 accent-accent"
+                />
+
+                <label
+                  for="remember-faculty"
+                  class="ml-2 text-sm text-foreground/70"
+                >
+                  Remember me
+                </label>
+
+              </div>
+
+
+              <button
+                type="submit"
+                class="w-full px-6 py-3 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg transition"
+              >
+                Login
+              </button>
+
+
+              <button
+                type="button"
+                id="faculty-forgot-password"
+                class="w-full text-center text-accent text-sm hover:underline"
+              >
+                Forgot Password?
+              </button>
+
+            </form>
+
+          </div>
+
+
+
+          <!-- ================= ADMIN LOGIN ================= -->
+
+          <div class="bg-white rounded-xl p-7 shadow-sm border border-border">
+
+            <div class="text-center mb-6">
+
+              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+
+                <svg
+                  class="w-6 h-6 text-accent"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+                  ></path>
+                </svg>
+
+              </div>
+
+              <h2 class="text-2xl font-bold">
+                Admin Login
+              </h2>
+
+              <p class="text-sm text-foreground/60 mt-2">
+                Manage institute
+              </p>
+
+            </div>
+
+
+            <form id="admin-login-form" class="space-y-4">
+
+              <!-- GOOGLE ADMIN LOGIN -->
+
+              <button
+                type="button"
+                id="admin-google-login"
+                class="w-full px-6 py-3 bg-white border border-border text-foreground font-semibold rounded-lg hover:bg-accent/5 hover:border-accent/30 transition flex items-center justify-center gap-3"
+              >
+
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+
+                  <path
+                    d="M21.805 12.23c0-.79-.065-1.55-.205-2.27H12v4.3h5.5a4.7 4.7 0 01-2.04 3.08v2.56h3.3c1.93-1.78 3.045-4.4 3.045-7.67z"
+                    fill="#4285F4"
+                  />
+
+                  <path
+                    d="M12 22c2.76 0 5.075-.91 6.76-2.47l-3.3-2.56c-.91.61-2.07.97-3.46.97-2.66 0-4.91-1.8-5.72-4.22H2.87v2.64A10.2 10.2 0 0012 22z"
+                    fill="#34A853"
+                  />
+
+                  <path
+                    d="M6.28 13.72A6.13 6.13 0 015.96 12c0-.6.11-1.18.32-1.72V7.64H2.87A10.2 10.2 0 001.8 12c0 1.64.39 3.18 1.07 4.36l3.41-2.64z"
+                    fill="#FBBC05"
+                  />
+
+                  <path
+                    d="M12 6.06c1.5 0 2.84.52 3.9 1.54l2.92-2.92C17.07 2.99 14.76 2 12 2A10.2 10.2 0 002.87 7.64l3.41 2.64C7.09 7.86 9.34 6.06 12 6.06z"
+                    fill="#EA4335"
+                  />
+
+                </svg>
+
+                Continue with Google
+
+              </button>
+
+
+              <p class="text-xs text-center text-foreground/50">
+                Authorized Admin Google account required
+              </p>
+
+            </form>
+
+          </div>
+
+
+
+          <!-- ================= SYSTEM OWNER LOGIN ================= -->
+
+          <div class="bg-white rounded-xl p-7 shadow-sm border border-border">
+
+            <div class="text-center mb-6">
+
+              <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+
+                <svg
+                  class="w-6 h-6 text-accent"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  ></path>
+                </svg>
+
+              </div>
+
+              <h2 class="text-2xl font-bold">
+                System Owner
+              </h2>
+
+              <p class="text-sm text-foreground/60 mt-2">
+                Technical system access
+              </p>
+
+            </div>
+
+
+            <form id="system-owner-login-form" class="space-y-4">
+
+              <div>
+
+                <label
+                  for="system-owner-email"
+                  class="block text-sm font-semibold mb-2"
+                >
+                  Email
+                </label>
+
+                <input
+                  id="system-owner-email"
+                  type="email"
+                  placeholder="Your Email"
+                  class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+                  required
+                />
+
+              </div>
+
+
+              <div>
+
+                <label
+                  for="system-owner-password"
+                  class="block text-sm font-semibold mb-2"
+                >
+                  Password
+                </label>
+
+                <input
+                  id="system-owner-password"
+                  type="password"
+                  placeholder="Your Password"
+                  class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+                  required
+                />
+
+              </div>
+
+
+              <div class="flex items-center">
+
+                <input
+                  type="checkbox"
+                  id="remember-system-owner"
+                  class="w-4 h-4 accent-accent"
+                />
+
+                <label
+                  for="remember-system-owner"
+                  class="ml-2 text-sm text-foreground/70"
+                >
+                  Remember me
+                </label>
+
+              </div>
+
+
+              <button
+                type="submit"
+                class="w-full px-6 py-3 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg transition"
+              >
+                Login
+              </button>
+
+
+              <button
+                type="button"
+                id="system-owner-forgot-password"
+                class="w-full text-center text-accent text-sm hover:underline"
+              >
+                Forgot Password?
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
       </div>
+
     </main>
 
+
     <Footer />
-    <RequiredB12FooterScripts />
+
+
+    <!-- ================= FIREBASE LOGIN SCRIPT ================= -->
+
+    <script>
+
+      /* ================= FIREBASE IMPORTS ================= */
+
+      import { auth, db } from "../lib/firebase";
+
+      import {
+        signInWithEmailAndPassword,
+        signOut,
+        sendPasswordResetEmail,
+        setPersistence,
+        browserLocalPersistence,
+        browserSessionPersistence,
+        GoogleAuthProvider,
+        signInWithPopup
+      } from "firebase/auth";
+
+      import {
+        doc,
+        getDoc
+      } from "firebase/firestore";
+
+
+      /* ================= EMAIL/PASSWORD LOGIN ================= */
+
+      async function loginUser(
+        formId: string,
+        emailId: string,
+        passwordId: string,
+        rememberId: string,
+        expectedRole: string,
+        redirectPath: string,
+        roleName: string
+      ) {
+
+        const form =
+          document.getElementById(formId) as HTMLFormElement;
+
+        const emailInput =
+          document.getElementById(emailId) as HTMLInputElement;
+
+        const passwordInput =
+          document.getElementById(passwordId) as HTMLInputElement;
+
+        const rememberInput =
+          document.getElementById(rememberId) as HTMLInputElement;
+
+
+        if (
+          !form ||
+          !emailInput ||
+          !passwordInput ||
+          !rememberInput
+        ) {
+
+          console.error(
+            "Login elements not found:",
+            roleName
+          );
+
+          return;
+
+        }
+
+
+        form.addEventListener(
+          "submit",
+          async (event) => {
+
+            event.preventDefault();
+
+
+            const email =
+              emailInput.value.trim();
+
+            const password =
+              passwordInput.value;
+
+
+            try {
+
+              /* Remember me */
+
+              await setPersistence(
+                auth,
+                rememberInput.checked
+                  ? browserLocalPersistence
+                  : browserSessionPersistence
+              );
+
+
+              /* Firebase Authentication */
+
+              const userCredential =
+                await signInWithEmailAndPassword(
+                  auth,
+                  email,
+                  password
+                );
+
+
+              const user =
+                userCredential.user;
+
+
+              /* Get user's Firestore profile */
+
+              const userDocRef =
+                doc(
+                  db,
+                  "users",
+                  user.uid
+                );
+
+
+              const userDoc =
+                await getDoc(userDocRef);
+
+
+              if (!userDoc.exists()) {
+
+                alert(
+                  "Your account exists, but your Esskay user profile was not found."
+                );
+
+                await signOut(auth);
+
+                return;
+
+              }
+
+
+              const userData =
+                userDoc.data();
+
+
+              /* ROLE CHECK */
+
+              if (
+                userData.role !== expectedRole
+              ) {
+
+                alert(
+                  `Access denied.\n\nThis account is not registered as ${roleName}.`
+                );
+
+                await signOut(auth);
+
+                return;
+
+              }
+
+
+              /* SUCCESS */
+
+              console.log(
+                `${roleName} login successful`,
+                user.uid
+              );
+
+
+              window.location.href =
+                redirectPath;
+
+            }
+
+            catch (error: any) {
+
+              console.error(
+                `${roleName} login error:`,
+                error.code,
+                error.message
+              );
+
+
+              let message =
+                "Login failed.";
+
+
+              if (
+                error.code ===
+                "auth/invalid-credential"
+              ) {
+
+                message =
+                  "Incorrect email or password.";
+
+              }
+
+              else if (
+                error.code ===
+                "auth/user-not-found"
+              ) {
+
+                message =
+                  "No account was found with this email.";
+
+              }
+
+              else if (
+                error.code ===
+                "auth/wrong-password"
+              ) {
+
+                message =
+                  "Incorrect password.";
+
+              }
+
+              else if (
+                error.code ===
+                "auth/too-many-requests"
+              ) {
+
+                message =
+                  "Too many failed attempts. Please try again later.";
+
+              }
+
+              else if (
+                error.code ===
+                "auth/network-request-failed"
+              ) {
+
+                message =
+                  "Network error. Please check your internet connection.";
+
+              }
+
+
+              alert(message);
+
+            }
+
+          }
+        );
+
+      }
+
+
+      /* ================= LOGIN CONFIGURATION ================= */
+
+      loginUser(
+        "student-login-form",
+        "student-email",
+        "student-password",
+        "remember-student",
+        "student",
+        "/student",
+        "Student"
+      );
+
+
+      loginUser(
+        "faculty-login-form",
+        "faculty-email",
+        "faculty-password",
+        "remember-faculty",
+        "faculty",
+        "/faculty",
+        "Faculty"
+      );
+
+
+      loginUser(
+        "system-owner-login-form",
+        "system-owner-email",
+        "system-owner-password",
+        "remember-system-owner",
+        "system-owner",
+        "/system-owner-dashboard",
+        "System Owner"
+      );
+
+
+      /* ================= ADMIN GOOGLE LOGIN ================= */
+
+      const adminGoogleButton =
+        document.getElementById(
+          "admin-google-login"
+        ) as HTMLButtonElement;
+
+
+      if (adminGoogleButton) {
+
+        adminGoogleButton.addEventListener(
+          "click",
+          async () => {
+
+            try {
+
+              /* Create Google provider */
+
+              const provider =
+                new GoogleAuthProvider();
+
+
+              provider.setCustomParameters({
+                prompt: "select_account"
+              });
+
+
+              /* Google Authentication */
+
+              const result =
+                await signInWithPopup(
+                  auth,
+                  provider
+                );
+
+
+              const user =
+                result.user;
+
+
+              console.log(
+                "Admin Google authentication successful:",
+                user.uid
+              );
+
+
+              console.log(
+                "Authenticated Google email:",
+                user.email
+              );
+
+
+              /* Get Firestore user profile */
+
+              const userDocRef =
+                doc(
+                  db,
+                  "users",
+                  user.uid
+                );
+
+
+              const userDoc =
+                await getDoc(userDocRef);
+
+
+              /* Profile does not exist */
+
+              if (!userDoc.exists()) {
+
+                alert(
+                  "Access denied.\n\nThis Google account is not registered as an Esskay Admin."
+                );
+
+                await signOut(auth);
+
+                return;
+
+              }
+
+
+              const userData =
+                userDoc.data();
+
+
+              /* ADMIN ROLE CHECK */
+
+              if (
+                userData.role !== "admin"
+              ) {
+
+                alert(
+                  "Access denied.\n\nThis Google account is not registered as Admin."
+                );
+
+                await signOut(auth);
+
+                return;
+
+              }
+
+
+              /* ADMIN AUTHORIZED */
+
+              console.log(
+                "Admin authorization successful:",
+                user.email
+              );
+
+
+              window.location.href =
+                "/admin";
+
+            }
+
+            catch (error: any) {
+
+              console.error(
+                "Admin Google login error:",
+                error.code,
+                error.message
+              );
+
+
+              if (
+                error.code ===
+                "auth/popup-closed-by-user"
+              ) {
+
+                alert(
+                  "Google sign-in was cancelled."
+                );
+
+              }
+
+              else if (
+                error.code ===
+                "auth/popup-blocked"
+              ) {
+
+                alert(
+                  "The Google sign-in popup was blocked by your browser. Please allow popups for localhost."
+                );
+
+              }
+
+              else if (
+                error.code ===
+                "auth/account-exists-with-different-credential"
+              ) {
+
+                alert(
+                  "This email already has another Firebase sign-in method. Please use the existing sign-in method for this account."
+                );
+
+              }
+
+              else {
+
+                alert(
+                  "Google sign-in failed.\n\n" +
+                  (error.message ||
+                    "Unknown error.")
+                );
+
+              }
+
+            }
+
+          }
+        );
+
+      }
+
+
+      /* ================= FORGOT PASSWORD ================= */
+
+      function setupForgotPassword(
+        buttonId: string,
+        emailId: string
+      ) {
+
+        const button =
+          document.getElementById(
+            buttonId
+          ) as HTMLButtonElement;
+
+
+        const emailInput =
+          document.getElementById(
+            emailId
+          ) as HTMLInputElement;
+
+
+        if (
+          !button ||
+          !emailInput
+        ) {
+
+          return;
+
+        }
+
+
+        button.addEventListener(
+          "click",
+          async () => {
+
+            const email =
+              emailInput.value.trim();
+
+
+            if (!email) {
+
+              alert(
+                "Please enter your email address first."
+              );
+
+              emailInput.focus();
+
+              return;
+
+            }
+
+
+            try {
+
+              await sendPasswordResetEmail(
+                auth,
+                email
+              );
+
+
+              alert(
+                "Password reset email sent. Please check your inbox."
+              );
+
+            }
+
+            catch (error: any) {
+
+              console.error(
+                "Password reset error:",
+                error.code,
+                error.message
+              );
+
+
+              alert(
+                "Unable to send the password reset email. Please check the email address and try again."
+              );
+
+            }
+
+          }
+        );
+
+      }
+
+
+      setupForgotPassword(
+        "student-forgot-password",
+        "student-email"
+      );
+
+
+      setupForgotPassword(
+        "faculty-forgot-password",
+        "faculty-email"
+      );
+
+
+      setupForgotPassword(
+        "system-owner-forgot-password",
+        "system-owner-email"
+      );
+
+    </script>
+
   </body>
 </html>

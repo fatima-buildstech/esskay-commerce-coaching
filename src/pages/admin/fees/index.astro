@@ -1,0 +1,1056 @@
+---
+import '../../../styles/global.css';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import SEOHead from '../../../components/SEOHead.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>Fees - Admin Portal | Esskay Commerce Coaching</title>
+
+    <meta
+      name="description"
+      content="Manage student fees and payment status at Esskay Commerce Coaching."
+    />
+
+    <SEOHead />
+  </head>
+
+  <body class="bg-background text-foreground overflow-x-hidden">
+
+    <Header currentPage="Admin Portal" />
+
+    <!-- PAGE HEADER -->
+    <section class="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-7 sm:py-8">
+      <div class="container mx-auto px-4">
+
+        <p class="text-sm font-medium text-primary-foreground/75 mb-2">
+          Admin Portal
+        </p>
+
+        <h1 class="text-3xl sm:text-4xl font-bold mb-2">
+          Fees
+        </h1>
+
+        <p class="text-sm sm:text-base text-primary-foreground/90">
+          Track student payments, pending fees and collection status.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- QUICK ACCESS -->
+    <nav class="bg-white border-b border-border shadow-sm">
+
+      <div class="container mx-auto px-4">
+
+        <div class="flex gap-2 overflow-x-auto py-3 scrollbar-hide">
+
+          <a
+            href="/admin"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Dashboard
+          </a>
+
+          <a
+            href="/admin/students"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Students
+          </a>
+
+          <a
+            href="/admin/faculty"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Faculty
+          </a>
+
+          <a
+            href="/admin/admissions"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Admissions
+          </a>
+
+          <a
+            href="/admin/attendance"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Attendance
+          </a>
+
+          <a
+            href="/admin/fees"
+            class="shrink-0 px-4 py-2 rounded-lg bg-accent text-accent-foreground font-semibold text-sm"
+          >
+            Fees
+          </a>
+
+          <a
+            href="/admin/classes"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Classes
+          </a>
+
+          <a
+            href="/admin/notices"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Notices
+          </a>
+
+          <a
+            href="/admin/profile"
+            class="shrink-0 px-4 py-2 rounded-lg text-foreground/70 hover:bg-accent/10 hover:text-accent font-medium text-sm transition"
+          >
+            Profile
+          </a>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+
+    <!-- MAIN -->
+    <main class="py-8 sm:py-10 bg-background">
+
+      <div class="container mx-auto px-4">
+
+
+        <!-- INTRO -->
+
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-7">
+
+          <div>
+
+            <p class="text-sm font-medium text-accent">
+              Finance Management
+            </p>
+
+            <h2 class="text-2xl sm:text-3xl font-bold">
+              Fee Overview
+            </h2>
+
+            <p class="text-sm text-foreground/60 mt-2">
+              Monitor payments and outstanding student fees.
+            </p>
+
+          </div>
+
+
+          <button
+            onclick="alert('Payment recording will be connected to Firebase later.')"
+            class="w-full sm:w-auto px-5 py-3 bg-accent text-accent-foreground font-semibold rounded-lg hover:shadow-lg transition"
+          >
+            + Record Payment
+          </button>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+
+          <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-accent">
+
+            <p class="text-xs sm:text-sm font-semibold text-foreground/60">
+              Total Fees
+            </p>
+
+            <p class="text-2xl sm:text-3xl font-bold text-accent mt-2">
+              ₹4.80L
+            </p>
+
+            <p class="text-xs text-foreground/50 mt-1">
+              Current academic year
+            </p>
+
+          </div>
+
+
+          <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-green-500">
+
+            <p class="text-xs sm:text-sm font-semibold text-foreground/60">
+              Collected
+            </p>
+
+            <p class="text-2xl sm:text-3xl font-bold text-green-600 mt-2">
+              ₹4.12L
+            </p>
+
+            <p class="text-xs text-foreground/50 mt-1">
+              86% collected
+            </p>
+
+          </div>
+
+
+          <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-yellow-500">
+
+            <p class="text-xs sm:text-sm font-semibold text-foreground/60">
+              Pending
+            </p>
+
+            <p class="text-2xl sm:text-3xl font-bold text-yellow-600 mt-2">
+              ₹68K
+            </p>
+
+            <p class="text-xs text-foreground/50 mt-1">
+              Outstanding amount
+            </p>
+
+          </div>
+
+
+          <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-red-500">
+
+            <p class="text-xs sm:text-sm font-semibold text-foreground/60">
+              Overdue
+            </p>
+
+            <p class="text-2xl sm:text-3xl font-bold text-red-500 mt-2">
+              ₹24K
+            </p>
+
+            <p class="text-xs text-foreground/50 mt-1">
+              Requires follow-up
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- COLLECTION SUMMARY -->
+
+        <section class="bg-white rounded-xl p-5 sm:p-6 shadow-sm mb-8">
+
+          <div class="mb-5">
+
+            <p class="text-sm font-medium text-accent">
+              Collection Progress
+            </p>
+
+            <h3 class="text-xl sm:text-2xl font-bold">
+              Academic Year 2026–27
+            </h3>
+
+          </div>
+
+
+          <div class="mb-3 flex items-center justify-between">
+
+            <span class="text-sm font-semibold">
+              ₹4,12,000 collected
+            </span>
+
+            <span class="text-sm text-foreground/60">
+              ₹4,80,000 total
+            </span>
+
+          </div>
+
+
+          <div class="w-full h-3 bg-background rounded-full overflow-hidden">
+
+            <div
+              class="h-full bg-accent rounded-full"
+              style="width: 86%;"
+            ></div>
+
+          </div>
+
+
+          <div class="grid grid-cols-3 gap-3 mt-5 text-center">
+
+            <div>
+
+              <p class="text-lg sm:text-xl font-bold text-green-600">
+                86%
+              </p>
+
+              <p class="text-xs text-foreground/50">
+                Collected
+              </p>
+
+            </div>
+
+
+            <div>
+
+              <p class="text-lg sm:text-xl font-bold text-yellow-600">
+                14%
+              </p>
+
+              <p class="text-xs text-foreground/50">
+                Pending
+              </p>
+
+            </div>
+
+
+            <div>
+
+              <p class="text-lg sm:text-xl font-bold text-red-500">
+                7
+              </p>
+
+              <p class="text-xs text-foreground/50">
+                Overdue students
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- FILTERS -->
+
+        <section class="bg-white rounded-xl p-5 sm:p-6 shadow-sm mb-8">
+
+          <div class="mb-5">
+
+            <p class="text-sm font-medium text-accent">
+              Fee Records
+            </p>
+
+            <h3 class="text-xl font-bold">
+              Search &amp; Filter
+            </h3>
+
+          </div>
+
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+
+            <div class="lg:col-span-2">
+
+              <label class="block text-sm font-semibold mb-2">
+                Search Student
+              </label>
+
+              <input
+                type="text"
+                placeholder="Search by name or Student ID..."
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              />
+
+            </div>
+
+
+            <div>
+
+              <label class="block text-sm font-semibold mb-2">
+                Class
+              </label>
+
+              <select
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              >
+                <option>All Classes</option>
+                <option>11th A</option>
+                <option>11th B</option>
+                <option>12th A</option>
+                <option>12th B</option>
+              </select>
+
+            </div>
+
+
+            <div>
+
+              <label class="block text-sm font-semibold mb-2">
+                Payment Status
+              </label>
+
+              <select
+                class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/30"
+              >
+                <option>All Status</option>
+                <option>Paid</option>
+                <option>Partial</option>
+                <option>Pending</option>
+                <option>Overdue</option>
+              </select>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- FEE TABLE -->
+
+        <section class="bg-white rounded-xl p-5 sm:p-6 shadow-sm">
+
+          <div class="flex items-center justify-between mb-5">
+
+            <div>
+
+              <p class="text-sm font-medium text-accent">
+                Student Fee Records
+              </p>
+
+              <h3 class="text-xl sm:text-2xl font-bold">
+                Payment Status
+              </h3>
+
+            </div>
+
+
+            <button
+              onclick="alert('Export functionality will be connected later.')"
+              class="hidden sm:block px-4 py-2 border border-accent text-accent rounded-lg text-sm font-semibold hover:bg-accent/5 transition"
+            >
+              Export
+            </button>
+
+          </div>
+
+
+          <!-- DESKTOP TABLE -->
+
+          <div class="hidden md:block overflow-x-auto">
+
+            <table class="w-full text-sm">
+
+              <thead>
+
+                <tr class="border-b-2 border-accent">
+
+                  <th class="text-left py-3 px-3 font-semibold">
+                    Student
+                  </th>
+
+                  <th class="text-left py-3 px-3 font-semibold">
+                    Student ID
+                  </th>
+
+                  <th class="text-left py-3 px-3 font-semibold">
+                    Class
+                  </th>
+
+                  <th class="text-left py-3 px-3 font-semibold">
+                    Total Fee
+                  </th>
+
+                  <th class="text-left py-3 px-3 font-semibold">
+                    Paid
+                  </th>
+
+                  <th class="text-left py-3 px-3 font-semibold">
+                    Balance
+                  </th>
+
+                  <th class="text-left py-3 px-3 font-semibold">
+                    Status
+                  </th>
+
+                  <th class="text-right py-3 px-3 font-semibold">
+                    Action
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+
+                <!-- STUDENT 1 -->
+
+                <tr class="border-b border-border hover:bg-accent/5 transition">
+
+                  <td class="py-4 px-3 font-semibold">
+                    Priya Sharma
+                  </td>
+
+                  <td class="py-4 px-3 text-foreground/60">
+                    ESK-001
+                  </td>
+
+                  <td class="py-4 px-3">
+                    12th A
+                  </td>
+
+                  <td class="py-4 px-3">
+                    ₹12,000
+                  </td>
+
+                  <td class="py-4 px-3 text-green-600 font-semibold">
+                    ₹12,000
+                  </td>
+
+                  <td class="py-4 px-3">
+                    ₹0
+                  </td>
+
+                  <td class="py-4 px-3">
+
+                    <span class="bg-green-50 text-green-600 px-2.5 py-1 rounded-full text-xs font-semibold">
+                      Paid
+                    </span>
+
+                  </td>
+
+                  <td class="py-4 px-3 text-right">
+
+                    <button
+                      onclick="viewFee('Priya Sharma')"
+                      class="text-accent font-semibold text-xs hover:underline"
+                    >
+                      View
+                    </button>
+
+                  </td>
+
+                </tr>
+
+
+                <!-- STUDENT 2 -->
+
+                <tr class="border-b border-border hover:bg-accent/5 transition">
+
+                  <td class="py-4 px-3 font-semibold">
+                    Rajesh Kumar
+                  </td>
+
+                  <td class="py-4 px-3 text-foreground/60">
+                    ESK-002
+                  </td>
+
+                  <td class="py-4 px-3">
+                    11th B
+                  </td>
+
+                  <td class="py-4 px-3">
+                    ₹12,000
+                  </td>
+
+                  <td class="py-4 px-3 text-green-600 font-semibold">
+                    ₹8,000
+                  </td>
+
+                  <td class="py-4 px-3 font-semibold">
+                    ₹4,000
+                  </td>
+
+                  <td class="py-4 px-3">
+
+                    <span class="bg-yellow-50 text-yellow-600 px-2.5 py-1 rounded-full text-xs font-semibold">
+                      Partial
+                    </span>
+
+                  </td>
+
+                  <td class="py-4 px-3 text-right">
+
+                    <button
+                      onclick="viewFee('Rajesh Kumar')"
+                      class="text-accent font-semibold text-xs hover:underline"
+                    >
+                      View
+                    </button>
+
+                  </td>
+
+                </tr>
+
+
+                <!-- STUDENT 3 -->
+
+                <tr class="border-b border-border hover:bg-accent/5 transition">
+
+                  <td class="py-4 px-3 font-semibold">
+                    Anjali Desai
+                  </td>
+
+                  <td class="py-4 px-3 text-foreground/60">
+                    ESK-003
+                  </td>
+
+                  <td class="py-4 px-3">
+                    12th B
+                  </td>
+
+                  <td class="py-4 px-3">
+                    ₹12,000
+                  </td>
+
+                  <td class="py-4 px-3 text-green-600 font-semibold">
+                    ₹6,000
+                  </td>
+
+                  <td class="py-4 px-3 font-semibold">
+                    ₹6,000
+                  </td>
+
+                  <td class="py-4 px-3">
+
+                    <span class="bg-yellow-50 text-yellow-600 px-2.5 py-1 rounded-full text-xs font-semibold">
+                      Pending
+                    </span>
+
+                  </td>
+
+                  <td class="py-4 px-3 text-right">
+
+                    <button
+                      onclick="viewFee('Anjali Desai')"
+                      class="text-accent font-semibold text-xs hover:underline"
+                    >
+                      View
+                    </button>
+
+                  </td>
+
+                </tr>
+
+
+                <!-- STUDENT 4 -->
+
+                <tr class="border-b border-border hover:bg-accent/5 transition">
+
+                  <td class="py-4 px-3 font-semibold">
+                    Vikram Patel
+                  </td>
+
+                  <td class="py-4 px-3 text-foreground/60">
+                    ESK-004
+                  </td>
+
+                  <td class="py-4 px-3">
+                    11th A
+                  </td>
+
+                  <td class="py-4 px-3">
+                    ₹12,000
+                  </td>
+
+                  <td class="py-4 px-3 text-green-600 font-semibold">
+                    ₹4,000
+                  </td>
+
+                  <td class="py-4 px-3 font-semibold text-red-500">
+                    ₹8,000
+                  </td>
+
+                  <td class="py-4 px-3">
+
+                    <span class="bg-red-50 text-red-500 px-2.5 py-1 rounded-full text-xs font-semibold">
+                      Overdue
+                    </span>
+
+                  </td>
+
+                  <td class="py-4 px-3 text-right">
+
+                    <button
+                      onclick="viewFee('Vikram Patel')"
+                      class="text-accent font-semibold text-xs hover:underline"
+                    >
+                      View
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+
+          <!-- MOBILE CARDS -->
+
+          <div class="md:hidden space-y-3">
+
+
+            <!-- CARD 1 -->
+
+            <div class="border border-border rounded-xl p-4">
+
+              <div class="flex items-start justify-between gap-3">
+
+                <div>
+
+                  <p class="font-semibold">
+                    Priya Sharma
+                  </p>
+
+                  <p class="text-xs text-foreground/50 mt-1">
+                    ESK-001 · 12th A
+                  </p>
+
+                </div>
+
+                <span class="bg-green-50 text-green-600 px-2.5 py-1 rounded-full text-xs font-semibold">
+                  Paid
+                </span>
+
+              </div>
+
+
+              <div class="grid grid-cols-3 gap-3 mt-4">
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Total
+                  </p>
+
+                  <p class="text-sm font-semibold mt-1">
+                    ₹12,000
+                  </p>
+
+                </div>
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Paid
+                  </p>
+
+                  <p class="text-sm font-semibold text-green-600 mt-1">
+                    ₹12,000
+                  </p>
+
+                </div>
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Balance
+                  </p>
+
+                  <p class="text-sm font-semibold mt-1">
+                    ₹0
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <button
+                onclick="viewFee('Priya Sharma')"
+                class="w-full mt-4 px-4 py-2 border border-accent text-accent rounded-lg text-sm font-semibold"
+              >
+                View Fee Details
+              </button>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="border border-border rounded-xl p-4">
+
+              <div class="flex items-start justify-between gap-3">
+
+                <div>
+
+                  <p class="font-semibold">
+                    Rajesh Kumar
+                  </p>
+
+                  <p class="text-xs text-foreground/50 mt-1">
+                    ESK-002 · 11th B
+                  </p>
+
+                </div>
+
+                <span class="bg-yellow-50 text-yellow-600 px-2.5 py-1 rounded-full text-xs font-semibold">
+                  Partial
+                </span>
+
+              </div>
+
+
+              <div class="grid grid-cols-3 gap-3 mt-4">
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Total
+                  </p>
+
+                  <p class="text-sm font-semibold mt-1">
+                    ₹12,000
+                  </p>
+
+                </div>
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Paid
+                  </p>
+
+                  <p class="text-sm font-semibold text-green-600 mt-1">
+                    ₹8,000
+                  </p>
+
+                </div>
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Balance
+                  </p>
+
+                  <p class="text-sm font-semibold text-yellow-600 mt-1">
+                    ₹4,000
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <button
+                onclick="viewFee('Rajesh Kumar')"
+                class="w-full mt-4 px-4 py-2 border border-accent text-accent rounded-lg text-sm font-semibold"
+              >
+                View Fee Details
+              </button>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="border border-border rounded-xl p-4">
+
+              <div class="flex items-start justify-between gap-3">
+
+                <div>
+
+                  <p class="font-semibold">
+                    Anjali Desai
+                  </p>
+
+                  <p class="text-xs text-foreground/50 mt-1">
+                    ESK-003 · 12th B
+                  </p>
+
+                </div>
+
+                <span class="bg-yellow-50 text-yellow-600 px-2.5 py-1 rounded-full text-xs font-semibold">
+                  Pending
+                </span>
+
+              </div>
+
+
+              <div class="grid grid-cols-3 gap-3 mt-4">
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Total
+                  </p>
+
+                  <p class="text-sm font-semibold mt-1">
+                    ₹12,000
+                  </p>
+
+                </div>
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Paid
+                  </p>
+
+                  <p class="text-sm font-semibold text-green-600 mt-1">
+                    ₹6,000
+                  </p>
+
+                </div>
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Balance
+                  </p>
+
+                  <p class="text-sm font-semibold text-yellow-600 mt-1">
+                    ₹6,000
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <button
+                onclick="viewFee('Anjali Desai')"
+                class="w-full mt-4 px-4 py-2 border border-accent text-accent rounded-lg text-sm font-semibold"
+              >
+                View Fee Details
+              </button>
+
+            </div>
+
+
+            <!-- CARD 4 -->
+
+            <div class="border border-border rounded-xl p-4">
+
+              <div class="flex items-start justify-between gap-3">
+
+                <div>
+
+                  <p class="font-semibold">
+                    Vikram Patel
+                  </p>
+
+                  <p class="text-xs text-foreground/50 mt-1">
+                    ESK-004 · 11th A
+                  </p>
+
+                </div>
+
+                <span class="bg-red-50 text-red-500 px-2.5 py-1 rounded-full text-xs font-semibold">
+                  Overdue
+                </span>
+
+              </div>
+
+
+              <div class="grid grid-cols-3 gap-3 mt-4">
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Total
+                  </p>
+
+                  <p class="text-sm font-semibold mt-1">
+                    ₹12,000
+                  </p>
+
+                </div>
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Paid
+                  </p>
+
+                  <p class="text-sm font-semibold text-green-600 mt-1">
+                    ₹4,000
+                  </p>
+
+                </div>
+
+                <div>
+
+                  <p class="text-xs text-foreground/50">
+                    Balance
+                  </p>
+
+                  <p class="text-sm font-semibold text-red-500 mt-1">
+                    ₹8,000
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <button
+                onclick="viewFee('Vikram Patel')"
+                class="w-full mt-4 px-4 py-2 border border-accent text-accent rounded-lg text-sm font-semibold"
+              >
+                View Fee Details
+              </button>
+
+            </div>
+
+
+          </div>
+
+        </section>
+
+
+        <!-- PAYMENT NOTES -->
+
+        <section class="bg-white rounded-xl p-5 sm:p-6 shadow-sm mt-8">
+
+          <div class="flex items-start gap-3">
+
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+              💡
+            </div>
+
+            <div>
+
+              <h3 class="font-bold">
+                Payment Management
+              </h3>
+
+              <p class="text-sm text-foreground/60 mt-1">
+                Payment records, receipts, due-date reminders and online
+                payment verification will be connected to Firebase during
+                the backend phase.
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+      </div>
+
+    </main>
+
+
+    <Footer />
+
+
+    <script>
+      function viewFee(studentName) {
+        alert(
+          `Viewing fee details for ${studentName}.\n\nDetailed payment history and receipt management will be connected to Firebase later.`
+        );
+      }
+    </script>
+
+
+    <style>
+      .scrollbar-hide {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+
+  </body>
+</html>

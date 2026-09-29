@@ -1,0 +1,247 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEOHead from '../components/SEOHead.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>System Owner Login - Esskay Commerce Coaching</title>
+
+    <meta
+      name="description"
+      content="Secure System Owner login portal."
+    />
+
+    <SEOHead />
+  </head>
+
+  <body class="bg-background text-foreground">
+
+    <Header currentPage="System Owner" />
+
+    <main class="flex-1 py-16">
+      <div class="container mx-auto px-4">
+
+        <div class="max-w-md mx-auto">
+
+          <div class="bg-white rounded-xl p-8 shadow-sm border-2 border-accent">
+
+            <div class="text-center mb-6">
+
+              <div class="w-14 h-14 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+
+                <svg
+                  class="w-7 h-7 text-accent"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 11c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm0 2c-3.314 0-6 1.79-6 4v2h12v-2c0-2.21-2.686-4-6-4z"
+                  />
+                </svg>
+
+              </div>
+
+              <h1 class="text-2xl font-bold text-foreground">
+                System Owner Login
+              </h1>
+
+              <p class="text-sm text-foreground/60 mt-2">
+                Secure access to system management
+              </p>
+
+            </div>
+
+
+            <form id="system-owner-login-form" class="space-y-4">
+
+              <div>
+
+                <label class="block text-sm font-semibold mb-2">
+                  Email
+                </label>
+
+                <input
+                  id="system-owner-email"
+                  type="email"
+                  placeholder="Your Email"
+                  class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+                  required
+                />
+
+              </div>
+
+
+              <div>
+
+                <label class="block text-sm font-semibold mb-2">
+                  Password
+                </label>
+
+                <input
+                  id="system-owner-password"
+                  type="password"
+                  placeholder="Your Password"
+                  class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+                  required
+                />
+
+              </div>
+
+
+              <div class="flex items-center">
+
+                <input
+                  type="checkbox"
+                  id="remember-system-owner"
+                  class="w-4 h-4 accent-accent"
+                />
+
+                <label
+                  for="remember-system-owner"
+                  class="ml-2 text-sm text-foreground/70"
+                >
+                  Remember me
+                </label>
+
+              </div>
+
+
+              <button
+                type="submit"
+                class="w-full px-6 py-3 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg transition"
+              >
+                Login
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+
+    <Footer />
+
+
+    <script>
+      import { auth, db } from "../lib/firebase";
+      import { signInWithEmailAndPassword } from "firebase/auth";
+      import { doc, getDoc } from "firebase/firestore";
+
+      const systemOwnerLoginForm =
+        document.getElementById(
+          "system-owner-login-form"
+        ) as HTMLFormElement;
+
+      const emailInput =
+        document.getElementById(
+          "system-owner-email"
+        ) as HTMLInputElement;
+
+      const passwordInput =
+        document.getElementById(
+          "system-owner-password"
+        ) as HTMLInputElement;
+
+
+      systemOwnerLoginForm.addEventListener(
+        "submit",
+        async (event) => {
+
+          event.preventDefault();
+
+          const email = emailInput.value.trim();
+          const password = passwordInput.value;
+
+          try {
+
+            // Firebase Authentication
+            const userCredential =
+              await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+              );
+
+            const user = userCredential.user;
+
+
+            // Get user profile from Firestore
+            const userDocRef =
+              doc(db, "users", user.uid);
+
+            const userDoc =
+              await getDoc(userDocRef);
+
+
+            if (!userDoc.exists()) {
+
+              alert(
+                "User profile was not found in Firestore."
+              );
+
+              return;
+
+            }
+
+
+            const userData =
+              userDoc.data();
+
+
+            // Only System Owner can enter
+            if (
+              userData.role ===
+              "system-owner"
+            ) {
+
+              window.location.href =
+            "/system-owner-dashboard";
+
+            } else {
+
+              alert(
+                "You do not have System Owner access."
+              );
+
+            }
+
+          } catch (error: any) {
+
+            console.error(
+              "Login error:",
+              error.code,
+              error.message
+            );
+
+            alert(
+              "Login failed!\n\n" +
+              "Code: " +
+              error.code +
+              "\nMessage: " +
+              error.message
+            );
+
+          }
+
+        }
+      );
+    </script>
+
+  </body>
+</html>

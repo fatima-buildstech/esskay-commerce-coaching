@@ -1,0 +1,849 @@
+---
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SEOHead from '../../components/SEOHead.astro';
+
+const timetable = [
+  {
+    day: 'Monday',
+    date: '10 Aug',
+    classes: [
+      {
+        time: '10:00 AM – 11:30 AM',
+        subject: 'Accountancy',
+        faculty: 'Faculty',
+        room: 'Classroom'
+      },
+      {
+        time: '12:00 PM – 1:30 PM',
+        subject: 'Economics',
+        faculty: 'Faculty',
+        room: 'Classroom'
+      }
+    ]
+  },
+  {
+    day: 'Tuesday',
+    date: '11 Aug',
+    classes: [
+      {
+        time: '10:00 AM – 11:30 AM',
+        subject: 'Mathematics',
+        faculty: 'Faculty',
+        room: 'Classroom'
+      }
+    ]
+  },
+  {
+    day: 'Wednesday',
+    date: '12 Aug',
+    classes: [
+      {
+        time: '10:00 AM – 11:30 AM',
+        subject: 'English',
+        faculty: 'Faculty',
+        room: 'Classroom'
+      }
+    ]
+  },
+  {
+    day: 'Thursday',
+    date: '13 Aug',
+    classes: [
+      {
+        time: '12:00 PM – 1:30 PM',
+        subject: 'Information Technology',
+        faculty: 'Faculty',
+        room: 'Classroom'
+      }
+    ]
+  },
+  {
+    day: 'Friday',
+    date: '14 Aug',
+    classes: [
+      {
+        time: '10:00 AM – 11:30 AM',
+        subject: 'Organization of Commerce',
+        faculty: 'Faculty',
+        room: 'Classroom'
+      }
+    ]
+  },
+  {
+    day: 'Saturday',
+    date: '15 Aug',
+    classes: [
+      {
+        time: '10:00 AM – 11:30 AM',
+        subject: 'Secretarial Practice',
+        faculty: 'Faculty',
+        room: 'Classroom'
+      }
+    ]
+  }
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Timetable - Esskay Student Portal</title>
+    <meta
+      name="description"
+      content="View your weekly class timetable at Esskay Commerce Coaching."
+    />
+    <SEOHead />
+  </head>
+
+  <body class="bg-background text-foreground">
+
+    <Header currentPage="Student Portal" />
+
+    <!-- Page Header -->
+    <section class="page-hero">
+      <div class="page-container">
+
+        <div class="breadcrumb">
+          <a href="/student">Student Portal</a>
+          <span>›</span>
+          <span>Timetable</span>
+        </div>
+
+        <div class="hero-content">
+          <div>
+            <p class="eyebrow-light">STUDENT PORTAL</p>
+            <h1>Weekly Timetable</h1>
+            <p>
+              Your upcoming classes and scheduled subjects.
+            </p>
+          </div>
+
+          <div class="student-badge">
+            <span>Priya Sharma</span>
+            <small>12th Commerce</small>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- Main Content -->
+    <main class="page-main">
+
+      <!-- Mobile-friendly portal navigation -->
+      <nav class="portal-nav" aria-label="Student portal navigation">
+
+        <a href="/student">
+          <span>⌂</span>
+          Dashboard
+        </a>
+
+        <a href="/student/timetable" class="active">
+          <span>◫</span>
+          Timetable
+        </a>
+
+        <a href="/student/materials">
+          <span>▤</span>
+          Materials
+        </a>
+
+        <a href="/student/tests">
+          <span>✓</span>
+          Tests
+        </a>
+
+        <a href="/student/performance">
+          <span>↗</span>
+          Performance
+        </a>
+
+        <a href="/student/notices">
+          <span>!</span>
+          Notices
+        </a>
+
+        <a href="/student/profile">
+          <span>○</span>
+          Profile
+        </a>
+
+      </nav>
+
+
+      <!-- Timetable Section -->
+      <section class="timetable-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THIS WEEK</p>
+            <h2>Class Schedule</h2>
+          </div>
+
+          <div class="week-label">
+            10 – 15 August 2026
+          </div>
+        </div>
+
+
+        <!-- Desktop timetable -->
+        <div class="desktop-table">
+
+          <div class="table-header">
+            <span>Day</span>
+            <span>Time</span>
+            <span>Subject</span>
+            <span>Faculty</span>
+            <span>Location</span>
+          </div>
+
+          {timetable.map((day) =>
+            day.classes.map((session, index) => (
+              <div class="table-row">
+
+                <div class="day-cell">
+                  {index === 0 && (
+                    <>
+                      <strong>{day.day}</strong>
+                      <small>{day.date}</small>
+                    </>
+                  )}
+                </div>
+
+                <div class="time-cell">
+                  {session.time}
+                </div>
+
+                <div class="subject-cell">
+                  <span class="subject-dot"></span>
+                  <strong>{session.subject}</strong>
+                </div>
+
+                <div class="faculty-cell">
+                  {session.faculty}
+                </div>
+
+                <div class="location-cell">
+                  {session.room}
+                </div>
+
+              </div>
+            ))
+          )}
+
+        </div>
+
+
+        <!-- Mobile timetable -->
+        <div class="mobile-schedule">
+
+          {timetable.map((day) => (
+            <article class="day-card">
+
+              <div class="day-card-header">
+                <div>
+                  <strong>{day.day}</strong>
+                  <span>{day.date}</span>
+                </div>
+
+                <span class="class-count">
+                  {day.classes.length}
+                  {day.classes.length === 1 ? ' class' : ' classes'}
+                </span>
+              </div>
+
+
+              <div class="day-classes">
+
+                {day.classes.map((session) => (
+                  <div class="mobile-class">
+
+                    <div class="mobile-time">
+                      {session.time}
+                    </div>
+
+                    <div class="mobile-class-info">
+
+                      <div class="mobile-subject">
+                        <span class="subject-dot"></span>
+                        <strong>{session.subject}</strong>
+                      </div>
+
+                      <p>
+                        {session.faculty}
+                        <span>•</span>
+                        {session.room}
+                      </p>
+
+                    </div>
+
+                  </div>
+                ))}
+
+              </div>
+
+            </article>
+          ))}
+
+        </div>
+
+      </section>
+
+
+      <!-- Timetable Note -->
+      <section class="schedule-note">
+
+        <div class="note-icon">i</div>
+
+        <div>
+          <strong>Schedule information</strong>
+          <p>
+            Please arrive a few minutes before your scheduled class.
+            Timetable changes or cancellations will be communicated
+            through the Notices section.
+          </p>
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <Footer />
+
+  </body>
+</html>
+
+
+<style>
+
+  :global(body) {
+    margin: 0;
+  }
+
+  /* ================================
+     CONTAINERS
+  ================================= */
+
+  .page-container,
+  .page-main {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+
+  /* ================================
+     HERO
+  ================================= */
+
+  .page-hero {
+    background: linear-gradient(
+      135deg,
+      #0A1931,
+      #1A3D63
+    );
+
+    color: white;
+    padding: 34px 0 42px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 28px;
+    color: rgba(255,255,255,0.65);
+    font-size: 0.78rem;
+  }
+
+  .breadcrumb a {
+    color: white;
+    text-decoration: none;
+  }
+
+  .hero-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .eyebrow-light {
+    margin: 0 0 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .hero-content h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.1;
+  }
+
+  .hero-content p {
+    margin: 10px 0 0;
+    color: rgba(255,255,255,0.72);
+  }
+
+  .student-badge {
+    padding: 13px 17px;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    min-width: 150px;
+  }
+
+  .student-badge span {
+    display: block;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .student-badge small {
+    display: block;
+    margin-top: 3px;
+    color: rgba(255,255,255,0.6);
+  }
+
+
+  /* ================================
+     MAIN
+  ================================= */
+
+  .page-main {
+    padding: 32px 0 65px;
+  }
+
+
+  /* ================================
+     PORTAL NAV
+  ================================= */
+
+  .portal-nav {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    margin-bottom: 36px;
+    background: white;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(10,25,49,0.04);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .portal-nav a {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s ease;
+  }
+
+  .portal-nav a:hover {
+    background: #f6fafd;
+    color: #1A3D63;
+  }
+
+  .portal-nav a.active {
+    background: #0A1931;
+    color: white;
+  }
+
+  .portal-nav a span {
+    font-size: 0.95rem;
+  }
+
+
+  /* ================================
+     SECTION HEADER
+  ================================= */
+
+  .section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .eyebrow {
+    margin: 0 0 6px;
+    color: #4A7FA7;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    color: #0A1931;
+    font-size: 1.7rem;
+  }
+
+  .week-label {
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: #f6fafd;
+    color: #1A3D63;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+
+  /* ================================
+     DESKTOP TABLE
+  ================================= */
+
+  .desktop-table {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e5eaf0;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(10,25,49,0.05);
+  }
+
+  .table-header,
+  .table-row {
+    display: grid;
+    grid-template-columns:
+      1.05fr
+      1.45fr
+      1.7fr
+      1.2fr
+      0.9fr;
+
+    align-items: center;
+  }
+
+  .table-header {
+    min-height: 48px;
+    background: #f6fafd;
+    color: #64748b;
+    border-bottom: 1px solid #e5eaf0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .table-header span,
+  .table-row > div {
+    padding: 14px 16px;
+  }
+
+  .table-row {
+    min-height: 68px;
+    border-bottom: 1px solid #edf1f5;
+  }
+
+  .table-row:last-child {
+    border-bottom: none;
+  }
+
+  .table-row:hover {
+    background: #fbfdff;
+  }
+
+  .day-cell strong {
+    display: block;
+    color: #0A1931;
+    font-size: 0.88rem;
+  }
+
+  .day-cell small {
+    display: block;
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 0.7rem;
+  }
+
+  .time-cell {
+    color: #1A3D63;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .subject-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #0A1931;
+    font-size: 0.84rem;
+  }
+
+  .subject-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #4A7FA7;
+  }
+
+  .faculty-cell,
+  .location-cell {
+    color: #64748b;
+    font-size: 0.8rem;
+  }
+
+  .location-cell {
+    color: #1A3D63;
+    font-weight: 600;
+  }
+
+
+  /* ================================
+     MOBILE SCHEDULE
+  ================================= */
+
+  .mobile-schedule {
+    display: none;
+  }
+
+
+  /* ================================
+     NOTE
+  ================================= */
+
+  .schedule-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #dbe7ef;
+    border-radius: 14px;
+    background: #f6fafd;
+  }
+
+  .note-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #1A3D63;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .schedule-note strong {
+    display: block;
+    color: #0A1931;
+    font-size: 0.82rem;
+  }
+
+  .schedule-note p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+
+
+  /* ================================
+     TABLET
+  ================================= */
+
+  @media (max-width: 850px) {
+
+    .table-header,
+    .table-row {
+      grid-template-columns:
+        0.9fr
+        1.3fr
+        1.5fr
+        1fr;
+    }
+
+    .table-header span:last-child,
+    .table-row .location-cell {
+      display: none;
+    }
+
+  }
+
+
+  /* ================================
+     MOBILE
+  ================================= */
+
+  @media (max-width: 640px) {
+
+    .page-container,
+    .page-main {
+      width: min(100% - 28px, 1180px);
+    }
+
+    .page-hero {
+      padding: 27px 0 32px;
+    }
+
+    .breadcrumb {
+      margin-bottom: 22px;
+    }
+
+    .hero-content {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-content h1 {
+      font-size: 1.9rem;
+    }
+
+    .hero-content p {
+      font-size: 0.82rem;
+    }
+
+    .student-badge {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page-main {
+      padding: 24px 0 50px;
+    }
+
+    .portal-nav {
+      margin-bottom: 28px;
+      border-radius: 12px;
+    }
+
+    .portal-nav a {
+      padding: 9px 12px;
+      font-size: 0.72rem;
+    }
+
+    .section-heading {
+      display: block;
+    }
+
+    .section-heading h2 {
+      font-size: 1.45rem;
+    }
+
+    .week-label {
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .desktop-table {
+      display: none;
+    }
+
+    .mobile-schedule {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-card {
+      overflow: hidden;
+      background: white;
+      border: 1px solid #e5eaf0;
+      border-radius: 15px;
+      box-shadow: 0 4px 18px rgba(10,25,49,0.04);
+    }
+
+    .day-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+      background: #f6fafd;
+      border-bottom: 1px solid #e5eaf0;
+    }
+
+    .day-card-header strong {
+      display: block;
+      color: #0A1931;
+      font-size: 0.92rem;
+    }
+
+    .day-card-header span {
+      color: #94a3b8;
+      font-size: 0.7rem;
+    }
+
+    .class-count {
+      padding: 5px 8px;
+      border-radius: 20px;
+      background: white;
+      color: #1A3D63 !important;
+      border: 1px solid #dbe7ef;
+      font-weight: 700;
+    }
+
+    .day-classes {
+      padding: 6px 16px;
+    }
+
+    .mobile-class {
+      display: flex;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #edf1f5;
+    }
+
+    .mobile-class:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-time {
+      width: 92px;
+      flex-shrink: 0;
+      color: #1A3D63;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .mobile-class-info {
+      min-width: 0;
+    }
+
+    .mobile-subject {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #0A1931;
+      font-size: 0.82rem;
+    }
+
+    .mobile-class-info p {
+      margin: 5px 0 0;
+      color: #94a3b8;
+      font-size: 0.68rem;
+    }
+
+    .mobile-class-info p span {
+      margin: 0 4px;
+    }
+
+    .schedule-note {
+      padding: 15px;
+    }
+
+  }
+
+</style>

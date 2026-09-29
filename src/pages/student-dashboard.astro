@@ -2,8 +2,90 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import RequiredB12HeadScripts from '../components/RequiredB12HeadScripts.astro'
-import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.astro'
+import SEOHead from '../components/SEOHead.astro';
+
+const timetable = [
+  {
+    day: 'Monday',
+    time: '10:00 – 11:30',
+    subject: 'Accountancy',
+    faculty: 'Dr. Rajesh Kumar',
+  },
+  {
+    day: 'Monday',
+    time: '12:00 – 1:30 PM',
+    subject: 'Economics',
+    faculty: 'Ms. Anjali Verma',
+  },
+  {
+    day: 'Tuesday',
+    time: '10:00 – 11:30',
+    subject: 'Mathematics',
+    faculty: 'Ms. Divya Sharma',
+  },
+  {
+    day: 'Wednesday',
+    time: '10:00 – 11:30',
+    subject: 'English',
+    faculty: 'Ms. Priya Gupta',
+  },
+  {
+    day: 'Thursday',
+    time: '12:00 – 1:30 PM',
+    subject: 'IT',
+    faculty: 'Mr. Arun Singh',
+  },
+];
+
+const materials = [
+  { name: 'Accountancy Notes - Chapter 5', type: 'PDF' },
+  { name: 'Economics Summary', type: 'PDF' },
+  { name: 'Math Formulas Guide', type: 'PDF' },
+  { name: 'Previous Papers 2024', type: 'PDF' },
+];
+
+const tests = [
+  {
+    subject: 'Accountancy',
+    date: 'Aug 18, 2026',
+    time: '10:00 AM',
+  },
+  {
+    subject: 'Economics',
+    date: 'Aug 20, 2026',
+    time: '2:00 PM',
+  },
+  {
+    subject: 'Mathematics',
+    date: 'Aug 22, 2026',
+    time: '10:00 AM',
+  },
+];
+
+const performance = [
+  { subject: 'Accountancy', score: 88 },
+  { subject: 'Economics', score: 85 },
+  { subject: 'Mathematics', score: 92 },
+  { subject: 'English', score: 86 },
+];
+
+const notices = [
+  {
+    title: 'Bring Accountancy textbook tomorrow',
+    source: 'Accountancy',
+    date: 'Today',
+  },
+  {
+    title: 'Independence Day Holiday',
+    source: 'Esskay Commerce',
+    date: 'Aug 15, 2026',
+  },
+  {
+    title: 'Mathematics Test Scheduled',
+    source: 'Mathematics',
+    date: 'Aug 22, 2026',
+  },
+];
 ---
 
 <html lang="en">
@@ -13,233 +95,560 @@ import RequiredB12FooterScripts from '../components/RequiredB12FooterScripts.ast
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>Student Dashboard - Esskay Commerce Coaching</title>
-    <meta name="description" content="Student portal with attendance, fees, timetable, assignments, and more." />
-    <RequiredB12HeadScripts />
+    <meta
+      name="description"
+      content="Student portal for Esskay Commerce Coaching with timetable, study materials, tests, performance and notices."
+    />
+    <SEOHead />
   </head>
 
   <body class="bg-background text-foreground">
     <Header currentPage="Student Portal" />
 
-    {/* Welcome Section */}
-    <section class="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-8">
-      <div class="container mx-auto px-4">
-        <div class="flex items-center justify-between">
+    <!-- Student Portal Header -->
+    <section class="bg-gradient-to-r from-primary to-secondary text-primary-foreground">
+      <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 class="text-4xl font-bold mb-2">Welcome, Priya Sharma</h1>
-            <p class="text-primary-foreground/90">Student ID: <span class="font-semibold">ESK-11-001</span> | Class: <span class="font-semibold">12th Commerce</span></p>
+            <p class="text-sm font-medium text-primary-foreground/70 mb-2">
+              Student Portal
+            </p>
+
+            <h1 class="text-3xl md:text-4xl font-bold tracking-tight">
+              Welcome, Priya Sharma 👋
+            </h1>
+
+            <p class="mt-2 text-sm md:text-base text-primary-foreground/80">
+              Student ID:
+              <span class="font-semibold">ESK-12-001</span>
+              <span class="mx-2">•</span>
+              Class:
+              <span class="font-semibold">12th Commerce</span>
+            </p>
           </div>
-          <button onclick="alert('This is a demo. Logout functionality requires backend integration.')" class="px-6 py-2 bg-accent text-accent-foreground font-semibold rounded-lg hover:shadow-lg transition">
+
+          <button
+            type="button"
+            onclick="alert('Logout will be connected to the authentication system later.')"
+            class="w-fit rounded-lg bg-accent px-6 py-3 font-semibold text-accent-foreground transition hover:shadow-lg"
+          >
             Logout
           </button>
         </div>
       </div>
     </section>
 
-    {/* Dashboard Content */}
-    <section class="py-12 bg-background">
+    <!-- Portal Layout -->
+    <section class="bg-background py-8 md:py-10">
       <div class="container mx-auto px-4">
-        {/* Quick Stats */}
-        <div class="grid md:grid-cols-4 gap-4 mb-12">
-          <div class="bg-white rounded-xl p-6 shadow-sm border-l-4 border-accent">
-            <p class="text-foreground/70 text-sm font-semibold mb-2">Attendance</p>
-            <p class="text-4xl font-bold text-accent">92%</p>
-            <p class="text-xs text-foreground/60 mt-2">Last month: 85%</p>
-          </div>
-          <div class="bg-white rounded-xl p-6 shadow-sm border-l-4 border-green-500">
-            <p class="text-foreground/70 text-sm font-semibold mb-2">Fee Status</p>
-            <p class="text-2xl font-bold text-green-600">Paid</p>
-            <p class="text-xs text-foreground/60 mt-2">Current month paid</p>
-          </div>
-          <div class="bg-white rounded-xl p-6 shadow-sm border-l-4 border-yellow-500">
-            <p class="text-foreground/70 text-sm font-semibold mb-2">Pending Assignments</p>
-            <p class="text-4xl font-bold text-yellow-600">3</p>
-            <p class="text-xs text-foreground/60 mt-2">Due in next 7 days</p>
-          </div>
-          <div class="bg-white rounded-xl p-6 shadow-sm border-l-4 border-blue-500">
-            <p class="text-foreground/70 text-sm font-semibold mb-2">Performance</p>
-            <p class="text-2xl font-bold text-blue-600">Excellent</p>
-            <p class="text-xs text-foreground/60 mt-2">Average: 88%</p>
-          </div>
-        </div>
 
-        {/* Main Content Grid */}
-        <div class="grid lg:grid-cols-3 gap-8">
-          {/* Left Column */}
-          <div class="lg:col-span-2 space-y-8">
-            {/* Timetable */}
-            <div class="bg-white rounded-xl p-6 shadow-sm">
-              <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
-                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                </svg>
-                This Week's Timetable
+        <div class="grid gap-8 lg:grid-cols-[220px_1fr]">
+
+          <!-- Sidebar -->
+          <aside class="lg:sticky lg:top-6 lg:self-start">
+            <div class="rounded-2xl border border-border bg-white p-3 shadow-sm">
+
+              <nav class="space-y-1" aria-label="Student portal navigation">
+
+                <a
+                  href="#dashboard"
+                  class="flex items-center gap-3 rounded-lg bg-accent/10 px-4 py-3 text-sm font-semibold text-accent"
+                >
+                  <span>⌂</span>
+                  Dashboard
+                </a>
+
+                <a
+                  href="#timetable"
+                  class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground/70 transition hover:bg-accent/5 hover:text-accent"
+                >
+                  <span>▣</span>
+                  Timetable
+                </a>
+
+                <a
+                  href="#materials"
+                  class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground/70 transition hover:bg-accent/5 hover:text-accent"
+                >
+                  <span>▤</span>
+                  Study Materials
+                </a>
+
+                <a
+                  href="#tests"
+                  class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground/70 transition hover:bg-accent/5 hover:text-accent"
+                >
+                  <span>✓</span>
+                  Upcoming Tests
+                </a>
+
+                <a
+                  href="#performance"
+                  class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground/70 transition hover:bg-accent/5 hover:text-accent"
+                >
+                  <span>↗</span>
+                  Performance
+                </a>
+
+                <a
+                  href="#notices"
+                  class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground/70 transition hover:bg-accent/5 hover:text-accent"
+                >
+                  <span>♧</span>
+                  Notices
+                </a>
+
+                <a
+                  href="#profile"
+                  class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground/70 transition hover:bg-accent/5 hover:text-accent"
+                >
+                  <span>○</span>
+                  Profile
+                </a>
+
+              </nav>
+
+              <div class="mt-4 border-t border-border pt-4">
+                <button
+                  type="button"
+                  onclick="alert('Logout will be connected to the authentication system later.')"
+                  class="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-foreground/70 transition hover:bg-red-50 hover:text-red-600"
+                >
+                  <span>↪</span>
+                  Logout
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Dashboard -->
+          <main id="dashboard" class="min-w-0">
+
+            <!-- Dashboard Intro -->
+            <div class="mb-7">
+              <p class="text-sm font-semibold uppercase tracking-wider text-accent">
+                Overview
+              </p>
+
+              <h2 class="mt-1 text-2xl md:text-3xl font-bold">
+                Your Academic Dashboard
               </h2>
+
+              <p class="mt-2 text-sm text-foreground/60">
+                Keep track of your classes, tests, materials, notices and academic progress.
+              </p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 mb-8">
+
+              <!-- Attendance -->
+              <div class="rounded-2xl border border-border bg-white p-5 shadow-sm">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <p class="text-sm font-medium text-foreground/60">
+                      Attendance
+                    </p>
+
+                    <p class="mt-2 text-3xl font-bold text-accent">
+                      92%
+                    </p>
+                  </div>
+
+                  <div class="rounded-lg bg-accent/10 px-3 py-2 text-accent">
+                    %
+                  </div>
+                </div>
+
+                <p class="mt-3 text-xs text-foreground/50">
+                  Last month: 85%
+                </p>
+              </div>
+
+              <!-- Fees -->
+              <div class="rounded-2xl border border-border bg-white p-5 shadow-sm">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <p class="text-sm font-medium text-foreground/60">
+                      Fee Status
+                    </p>
+
+                    <p class="mt-2 text-2xl font-bold text-green-600">
+                      Paid
+                    </p>
+                  </div>
+
+                  <div class="rounded-lg bg-green-50 px-3 py-2 text-green-600">
+                    ✓
+                  </div>
+                </div>
+
+                <p class="mt-3 text-xs text-foreground/50">
+                  Current month paid
+                </p>
+              </div>
+
+              <!-- Next Test -->
+              <div class="rounded-2xl border border-border bg-white p-5 shadow-sm">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <p class="text-sm font-medium text-foreground/60">
+                      Next Test
+                    </p>
+
+                    <p class="mt-2 text-xl font-bold text-yellow-600">
+                      Accountancy
+                    </p>
+                  </div>
+
+                  <div class="rounded-lg bg-yellow-50 px-3 py-2 text-yellow-600">
+                    ✓
+                  </div>
+                </div>
+
+                <p class="mt-3 text-xs text-foreground/50">
+                  Aug 18, 2026 · 10:00 AM
+                </p>
+              </div>
+
+              <!-- Performance -->
+              <div class="rounded-2xl border border-border bg-white p-5 shadow-sm">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <p class="text-sm font-medium text-foreground/60">
+                      Performance
+                    </p>
+
+                    <p class="mt-2 text-2xl font-bold text-blue-600">
+                      88%
+                    </p>
+                  </div>
+
+                  <div class="rounded-lg bg-blue-50 px-3 py-2 text-blue-600">
+                    ↗
+                  </div>
+                </div>
+
+                <p class="mt-3 text-xs text-foreground/50">
+                  Overall subject average
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Timetable -->
+            <section id="timetable" class="mb-8 rounded-2xl border border-border bg-white p-5 md:p-6 shadow-sm">
+
+              <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p class="text-sm font-semibold text-accent">
+                    Schedule
+                  </p>
+
+                  <h2 class="mt-1 text-xl md:text-2xl font-bold">
+                    This Week's Timetable
+                  </h2>
+                </div>
+
+                <span class="w-fit rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
+                  View Only
+                </span>
+              </div>
+
               <div class="overflow-x-auto">
-                <table class="w-full text-sm">
+                <table class="w-full min-w-[650px] text-sm">
                   <thead>
-                    <tr class="border-b-2 border-accent">
-                      <th class="text-left py-3 px-2 font-semibold">Day</th>
-                      <th class="text-left py-3 px-2 font-semibold">Time</th>
-                      <th class="text-left py-3 px-2 font-semibold">Subject</th>
-                      <th class="text-left py-3 px-2 font-semibold">Faculty</th>
-                      <th class="text-left py-3 px-2 font-semibold">Room</th>
+                    <tr class="border-b-2 border-accent/30">
+                      <th class="px-3 py-3 text-left font-semibold">Day</th>
+                      <th class="px-3 py-3 text-left font-semibold">Time</th>
+                      <th class="px-3 py-3 text-left font-semibold">Subject</th>
+                      <th class="px-3 py-3 text-left font-semibold">Faculty</th>
                     </tr>
                   </thead>
+
                   <tbody>
-                    {[
-                      { day: 'Monday', time: '10:00-11:30', subject: 'Accountancy', faculty: 'Dr. Rajesh Kumar', room: 'A-101' },
-                      { day: 'Monday', time: '12:00-1:30 PM', subject: 'Economics', faculty: 'Ms. Anjali Verma', room: 'A-102' },
-                      { day: 'Tuesday', time: '10:00-11:30', subject: 'Mathematics', faculty: 'Ms. Divya Sharma', room: 'A-101' },
-                      { day: 'Wednesday', time: '10:00-11:30', subject: 'English', faculty: 'Ms. Priya Gupta', room: 'A-103' },
-                      { day: 'Thursday', time: '12:00-1:30 PM', subject: 'IT', faculty: 'Mr. Arun Singh', room: 'A-104' },
-                    ].map(session => (
-                      <tr class="border-b border-border hover:bg-accent/5 transition">
-                        <td class="py-3 px-2 font-semibold text-foreground">{session.day}</td>
-                        <td class="py-3 px-2 text-foreground/70">{session.time}</td>
-                        <td class="py-3 px-2 text-foreground/70">{session.subject}</td>
-                        <td class="py-3 px-2 text-foreground/70">{session.faculty}</td>
-                        <td class="py-3 px-2 text-accent font-semibold">{session.room}</td>
+                    {timetable.map((session) => (
+                      <tr class="border-b border-border last:border-0 transition hover:bg-accent/5">
+                        <td class="px-3 py-4 font-semibold">
+                          {session.day}
+                        </td>
+
+                        <td class="px-3 py-4 text-foreground/70">
+                          {session.time}
+                        </td>
+
+                        <td class="px-3 py-4 font-medium">
+                          {session.subject}
+                        </td>
+
+                        <td class="px-3 py-4 text-foreground/60">
+                          {session.faculty}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-            </div>
 
-            {/* Assignments */}
-            <div class="bg-white rounded-xl p-6 shadow-sm">
-              <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
-                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
-                </svg>
-                Pending Assignments
-              </h2>
-              <div class="space-y-4">
-                {[
-                  { subject: 'Accountancy', title: 'Journal Entries Practice', dueDate: '2026-08-05', status: 'Pending' },
-                  { subject: 'Economics', title: 'Demand & Supply Analysis', dueDate: '2026-08-08', status: 'Pending' },
-                  { subject: 'Mathematics', title: 'Calculus Problem Set', dueDate: '2026-08-10', status: 'Pending' },
-                ].map(assignment => (
-                  <div class="border border-border rounded-lg p-4 hover:bg-accent/5 transition">
-                    <div class="flex items-start justify-between mb-2">
-                      <div>
-                        <p class="font-semibold text-foreground">{assignment.title}</p>
-                        <p class="text-sm text-foreground/70">{assignment.subject}</p>
+            </section>
+
+            <!-- Materials + Tests -->
+            <div class="grid gap-8 xl:grid-cols-2 mb-8">
+
+              <!-- Study Materials -->
+              <section id="materials" class="rounded-2xl border border-border bg-white p-5 md:p-6 shadow-sm">
+
+                <div class="mb-5">
+                  <p class="text-sm font-semibold text-accent">
+                    Learning Resources
+                  </p>
+
+                  <h2 class="mt-1 text-xl font-bold">
+                    Study Materials
+                  </h2>
+
+                  <p class="mt-1 text-sm text-foreground/60">
+                    Notes and resources shared by your faculty.
+                  </p>
+                </div>
+
+                <div class="space-y-3">
+                  {materials.map((material) => (
+                    <a
+                      href="#"
+                      class="group flex items-center gap-3 rounded-xl border border-border p-4 transition hover:border-accent/30 hover:bg-accent/5"
+                    >
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                        PDF
                       </div>
-                      <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-3 py-1 rounded">Pending</span>
+
+                      <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold">
+                          {material.name}
+                        </p>
+
+                        <p class="mt-1 text-xs text-foreground/50">
+                          {material.type} · Faculty resource
+                        </p>
+                      </div>
+
+                      <span class="text-lg text-foreground/40 transition group-hover:text-accent">
+                        ↓
+                      </span>
+                    </a>
+                  ))}
+                </div>
+
+              </section>
+
+              <!-- Upcoming Tests -->
+              <section id="tests" class="rounded-2xl border border-border bg-white p-5 md:p-6 shadow-sm">
+
+                <div class="mb-5">
+                  <p class="text-sm font-semibold text-accent">
+                    Assessment Schedule
+                  </p>
+
+                  <h2 class="mt-1 text-xl font-bold">
+                    Upcoming Tests
+                  </h2>
+
+                  <p class="mt-1 text-sm text-foreground/60">
+                    Keep track of your upcoming subject tests.
+                  </p>
+                </div>
+
+                <div class="space-y-3">
+                  {tests.map((test) => (
+                    <div class="rounded-xl border border-border p-4 transition hover:bg-accent/5">
+                      <div class="flex items-start justify-between gap-4">
+
+                        <div>
+                          <p class="font-semibold">
+                            {test.subject}
+                          </p>
+
+                          <p class="mt-1 text-sm text-foreground/60">
+                            {test.date}
+                          </p>
+
+                          <p class="mt-1 text-xs text-foreground/50">
+                            {test.time}
+                          </p>
+                        </div>
+
+                        <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
+                          Upcoming
+                        </span>
+
+                      </div>
                     </div>
-                    <p class="text-xs text-foreground/60">Due: {assignment.dueDate}</p>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+
+              </section>
+
             </div>
 
-            {/* Notices */}
-            <div class="bg-white rounded-xl p-6 shadow-sm">
-              <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
-                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
-                </svg>
-                Important Notices
-              </h2>
-              <div class="space-y-3">
-                {[
-                  { title: 'Mid-Term Exams Scheduled', date: '2026-08-15' },
-                  { title: 'Holiday Notice - Independence Day', date: '2026-08-15' },
-                  { title: 'Next Batch Enrollment Open', date: '2026-08-10' },
-                ].map(notice => (
-                  <div class="bg-accent/5 border border-accent/20 rounded-lg p-4">
-                    <p class="font-semibold text-foreground">{notice.title}</p>
-                    <p class="text-xs text-foreground/60 mt-1">{notice.date}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+            <!-- Performance -->
+            <section id="performance" class="mb-8 rounded-2xl border border-border bg-white p-5 md:p-6 shadow-sm">
 
-          {/* Right Sidebar */}
-          <div class="space-y-8">
-            {/* Study Materials */}
-            <div class="bg-white rounded-xl p-6 shadow-sm">
-              <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C6.228 6.253 2 10.541 2 15.75c0 5.209 4.228 9.497 10 9.497s10-4.288 10-9.497c0-5.209-4.228-9.497-10-9.497z"></path>
-                </svg>
-                Study Materials
-              </h2>
-              <div class="space-y-2">
-                {[
-                  { name: 'Accountancy Notes - Ch. 5', type: 'PDF' },
-                  { name: 'Economics Summary', type: 'PDF' },
-                  { name: 'Math Formulas Guide', type: 'PDF' },
-                  { name: 'Previous Papers 2024', type: 'ZIP' },
-                ].map(material => (
-                  <a href="#" class="flex items-center gap-2 p-3 border border-border rounded-lg hover:bg-accent/5 transition group">
-                    <svg class="w-5 h-5 text-accent group-hover:text-accent" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path>
-                    </svg>
-                    <div class="flex-1">
-                      <p class="text-sm font-semibold text-foreground">{material.name}</p>
-                      <p class="text-xs text-foreground/60">{material.type}</p>
-                    </div>
-                    <svg class="w-4 h-4 text-foreground/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                    </svg>
-                  </a>
-                ))}
-              </div>
-            </div>
+              <div class="mb-6">
+                <p class="text-sm font-semibold text-accent">
+                  Academic Progress
+                </p>
 
-            {/* Exam Schedule */}
-            <div class="bg-white rounded-xl p-6 shadow-sm">
-              <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                Upcoming Exams
-              </h2>
-              <div class="space-y-3">
-                {[
-                  { subject: 'Accountancy', date: 'Aug 18, 2026', time: '10:00 AM' },
-                  { subject: 'Economics', date: 'Aug 20, 2026', time: '2:00 PM' },
-                  { subject: 'Mathematics', date: 'Aug 22, 2026', time: '10:00 AM' },
-                ].map(exam => (
-                  <div class="border-l-4 border-accent bg-accent/5 p-3 rounded">
-                    <p class="font-semibold text-foreground text-sm">{exam.subject}</p>
-                    <p class="text-xs text-foreground/70">{exam.date} at {exam.time}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+                <h2 class="mt-1 text-xl md:text-2xl font-bold">
+                  Subject Performance
+                </h2>
 
-            {/* Performance */}
-            <div class="bg-white rounded-xl p-6 shadow-sm">
-              <h2 class="text-xl font-bold mb-4">Performance This Month</h2>
-              <div class="space-y-3">
-                {[
-                  { subject: 'Accountancy', score: '88%' },
-                  { subject: 'Economics', score: '85%' },
-                  { subject: 'Mathematics', score: '92%' },
-                  { subject: 'English', score: '86%' },
-                ].map(perf => (
+                <p class="mt-1 text-sm text-foreground/60">
+                  Your latest progress reported by your faculty.
+                </p>
+              </div>
+
+              <div class="grid gap-5 md:grid-cols-2">
+
+                {performance.map((item) => (
                   <div>
-                    <div class="flex justify-between mb-1">
-                      <span class="text-sm font-semibold text-foreground">{perf.subject}</span>
-                      <span class="text-sm font-bold text-accent">{perf.score}</span>
+
+                    <div class="mb-2 flex items-center justify-between">
+                      <span class="text-sm font-semibold">
+                        {item.subject}
+                      </span>
+
+                      <span class="text-sm font-bold text-accent">
+                        {item.score}%
+                      </span>
                     </div>
-                    <div class="h-2 bg-border rounded-full overflow-hidden">
-                      <div class="h-full bg-accent" style={`width: ${perf.score}`}></div>
+
+                    <div class="h-2.5 overflow-hidden rounded-full bg-border">
+                      <div
+                        class="h-full rounded-full bg-accent transition-all"
+                        style={`width: ${item.score}%`}
+                      ></div>
                     </div>
+
                   </div>
                 ))}
+
               </div>
-            </div>
-          </div>
+
+            </section>
+
+            <!-- Notices -->
+            <section id="notices" class="mb-8 rounded-2xl border border-border bg-white p-5 md:p-6 shadow-sm">
+
+              <div class="mb-5">
+                <p class="text-sm font-semibold text-accent">
+                  Stay Updated
+                </p>
+
+                <h2 class="mt-1 text-xl md:text-2xl font-bold">
+                  Important Notices
+                </h2>
+
+                <p class="mt-1 text-sm text-foreground/60">
+                  Important updates from Esskay and your faculty.
+                </p>
+              </div>
+
+              <div class="space-y-3">
+
+                {notices.map((notice) => (
+                  <div class="rounded-xl border border-border p-4 transition hover:bg-accent/5">
+
+                    <div class="flex items-start gap-4">
+
+                      <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                        !
+                      </div>
+
+                      <div class="min-w-0 flex-1">
+                        <p class="font-semibold">
+                          {notice.title}
+                        </p>
+
+                        <div class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground/50">
+                          <span>{notice.source}</span>
+                          <span>•</span>
+                          <span>{notice.date}</span>
+                        </div>
+                      </div>
+
+                    </div>
+
+                  </div>
+                ))}
+
+              </div>
+
+            </section>
+
+            <!-- Profile -->
+            <section id="profile" class="rounded-2xl border border-border bg-white p-5 md:p-6 shadow-sm">
+
+              <div class="mb-5">
+                <p class="text-sm font-semibold text-accent">
+                  Account
+                </p>
+
+                <h2 class="mt-1 text-xl md:text-2xl font-bold">
+                  Student Profile
+                </h2>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+
+                <div class="rounded-xl bg-background p-4">
+                  <p class="text-xs font-medium text-foreground/50">
+                    Student Name
+                  </p>
+
+                  <p class="mt-1 font-semibold">
+                    Priya Sharma
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-background p-4">
+                  <p class="text-xs font-medium text-foreground/50">
+                    Student ID
+                  </p>
+
+                  <p class="mt-1 font-semibold">
+                    ESK-12-001
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-background p-4">
+                  <p class="text-xs font-medium text-foreground/50">
+                    Class
+                  </p>
+
+                  <p class="mt-1 font-semibold">
+                    12th Commerce
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-background p-4">
+                  <p class="text-xs font-medium text-foreground/50">
+                    Account Status
+                  </p>
+
+                  <p class="mt-1 font-semibold text-green-600">
+                    Active
+                  </p>
+                </div>
+
+              </div>
+
+            </section>
+
+          </main>
         </div>
       </div>
     </section>
 
     <Footer />
-    <RequiredB12FooterScripts />
   </body>
 </html>
